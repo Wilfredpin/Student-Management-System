@@ -37,9 +37,9 @@
             button_Score = new Button();
             panel_CourseSubMenu = new Panel();
             Button_CoursePrint = new Button();
-            button_ManageCourse = new Button();
-            button_NewCourse = new Button();
-            button_Course = new Button();
+            button_ManageSubject = new Button();
+            button_NewSubject = new Button();
+            button_Subject = new Button();
             panel_StudentSubMenu = new Panel();
             button_StudentPrint = new Button();
             button_Status = new Button();
@@ -47,10 +47,26 @@
             button_Registration = new Button();
             Button_Student = new Button();
             panel1_Logo = new Panel();
+            label2 = new Label();
+            label3 = new Label();
+            label4 = new Label();
+            panel_Main = new Panel();
+            panel_Cover = new Panel();
+            panel1 = new Panel();
+            panel2 = new Panel();
+            panel3 = new Panel();
+            label1 = new Label();
+            label5 = new Label();
+            label_User = new Label();
+            label_Role = new Label();
             panel_slide.SuspendLayout();
             panel_ScoreSubMenu.SuspendLayout();
             panel_CourseSubMenu.SuspendLayout();
             panel_StudentSubMenu.SuspendLayout();
+            panel1_Logo.SuspendLayout();
+            panel_Main.SuspendLayout();
+            panel_Cover.SuspendLayout();
+            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // panel_slide
@@ -61,7 +77,7 @@
             panel_slide.Controls.Add(panel_ScoreSubMenu);
             panel_slide.Controls.Add(button_Score);
             panel_slide.Controls.Add(panel_CourseSubMenu);
-            panel_slide.Controls.Add(button_Course);
+            panel_slide.Controls.Add(button_Subject);
             panel_slide.Controls.Add(panel_StudentSubMenu);
             panel_slide.Controls.Add(Button_Student);
             panel_slide.Controls.Add(panel1_Logo);
@@ -69,7 +85,7 @@
             panel_slide.Location = new Point(0, 0);
             panel_slide.Margin = new Padding(4);
             panel_slide.Name = "panel_slide";
-            panel_slide.Size = new Size(220, 603);
+            panel_slide.Size = new Size(220, 612);
             panel_slide.TabIndex = 0;
             // 
             // button_Exit
@@ -78,7 +94,7 @@
             button_Exit.FlatAppearance.BorderSize = 0;
             button_Exit.FlatStyle = FlatStyle.Flat;
             button_Exit.ForeColor = Color.White;
-            button_Exit.Location = new Point(0, 794);
+            button_Exit.Location = new Point(0, 824);
             button_Exit.Margin = new Padding(4);
             button_Exit.Name = "button_Exit";
             button_Exit.Padding = new Padding(10);
@@ -95,7 +111,7 @@
             panel_ScoreSubMenu.Controls.Add(button_ManageScore);
             panel_ScoreSubMenu.Controls.Add(button_NewScore);
             panel_ScoreSubMenu.Dock = DockStyle.Top;
-            panel_ScoreSubMenu.Location = new Point(0, 634);
+            panel_ScoreSubMenu.Location = new Point(0, 664);
             panel_ScoreSubMenu.Name = "panel_ScoreSubMenu";
             panel_ScoreSubMenu.Size = new Size(199, 160);
             panel_ScoreSubMenu.TabIndex = 5;
@@ -154,7 +170,7 @@
             button_Score.FlatAppearance.BorderSize = 0;
             button_Score.FlatStyle = FlatStyle.Flat;
             button_Score.ForeColor = Color.White;
-            button_Score.Location = new Point(0, 584);
+            button_Score.Location = new Point(0, 614);
             button_Score.Margin = new Padding(4);
             button_Score.Name = "button_Score";
             button_Score.Padding = new Padding(10);
@@ -169,10 +185,10 @@
             // 
             panel_CourseSubMenu.BackColor = Color.FromArgb(0, 71, 200);
             panel_CourseSubMenu.Controls.Add(Button_CoursePrint);
-            panel_CourseSubMenu.Controls.Add(button_ManageCourse);
-            panel_CourseSubMenu.Controls.Add(button_NewCourse);
+            panel_CourseSubMenu.Controls.Add(button_ManageSubject);
+            panel_CourseSubMenu.Controls.Add(button_NewSubject);
             panel_CourseSubMenu.Dock = DockStyle.Top;
-            panel_CourseSubMenu.Location = new Point(0, 427);
+            panel_CourseSubMenu.Location = new Point(0, 457);
             panel_CourseSubMenu.Name = "panel_CourseSubMenu";
             panel_CourseSubMenu.Size = new Size(199, 157);
             panel_CourseSubMenu.TabIndex = 3;
@@ -193,54 +209,54 @@
             Button_CoursePrint.UseVisualStyleBackColor = true;
             Button_CoursePrint.Click += Button_CoursePrint_Click;
             // 
-            // button_ManageCourse
+            // button_ManageSubject
             // 
-            button_ManageCourse.Dock = DockStyle.Top;
-            button_ManageCourse.FlatAppearance.BorderSize = 0;
-            button_ManageCourse.FlatStyle = FlatStyle.Flat;
-            button_ManageCourse.ForeColor = Color.White;
-            button_ManageCourse.Location = new Point(0, 50);
-            button_ManageCourse.Name = "button_ManageCourse";
-            button_ManageCourse.Padding = new Padding(25, 0, 0, 0);
-            button_ManageCourse.Size = new Size(199, 50);
-            button_ManageCourse.TabIndex = 2;
-            button_ManageCourse.Text = "Manage Course";
-            button_ManageCourse.TextAlign = ContentAlignment.MiddleLeft;
-            button_ManageCourse.UseVisualStyleBackColor = true;
-            button_ManageCourse.Click += button_ManageCourse_Click;
+            button_ManageSubject.Dock = DockStyle.Top;
+            button_ManageSubject.FlatAppearance.BorderSize = 0;
+            button_ManageSubject.FlatStyle = FlatStyle.Flat;
+            button_ManageSubject.ForeColor = Color.White;
+            button_ManageSubject.Location = new Point(0, 50);
+            button_ManageSubject.Name = "button_ManageSubject";
+            button_ManageSubject.Padding = new Padding(25, 0, 0, 0);
+            button_ManageSubject.Size = new Size(199, 50);
+            button_ManageSubject.TabIndex = 2;
+            button_ManageSubject.Text = "Manage Subject";
+            button_ManageSubject.TextAlign = ContentAlignment.MiddleLeft;
+            button_ManageSubject.UseVisualStyleBackColor = true;
+            button_ManageSubject.Click += button_ManageCourse_Click;
             // 
-            // button_NewCourse
+            // button_NewSubject
             // 
-            button_NewCourse.Dock = DockStyle.Top;
-            button_NewCourse.FlatAppearance.BorderSize = 0;
-            button_NewCourse.FlatStyle = FlatStyle.Flat;
-            button_NewCourse.ForeColor = Color.White;
-            button_NewCourse.Location = new Point(0, 0);
-            button_NewCourse.Name = "button_NewCourse";
-            button_NewCourse.Padding = new Padding(25, 0, 0, 0);
-            button_NewCourse.Size = new Size(199, 50);
-            button_NewCourse.TabIndex = 1;
-            button_NewCourse.Text = "New Course";
-            button_NewCourse.TextAlign = ContentAlignment.MiddleLeft;
-            button_NewCourse.UseVisualStyleBackColor = true;
-            button_NewCourse.Click += button_NewCourse_Click;
+            button_NewSubject.Dock = DockStyle.Top;
+            button_NewSubject.FlatAppearance.BorderSize = 0;
+            button_NewSubject.FlatStyle = FlatStyle.Flat;
+            button_NewSubject.ForeColor = Color.White;
+            button_NewSubject.Location = new Point(0, 0);
+            button_NewSubject.Name = "button_NewSubject";
+            button_NewSubject.Padding = new Padding(25, 0, 0, 0);
+            button_NewSubject.Size = new Size(199, 50);
+            button_NewSubject.TabIndex = 1;
+            button_NewSubject.Text = "New Subject";
+            button_NewSubject.TextAlign = ContentAlignment.MiddleLeft;
+            button_NewSubject.UseVisualStyleBackColor = true;
+            button_NewSubject.Click += button_NewCourse_Click;
             // 
-            // button_Course
+            // button_Subject
             // 
-            button_Course.Dock = DockStyle.Top;
-            button_Course.FlatAppearance.BorderSize = 0;
-            button_Course.FlatStyle = FlatStyle.Flat;
-            button_Course.ForeColor = Color.White;
-            button_Course.Location = new Point(0, 377);
-            button_Course.Margin = new Padding(4);
-            button_Course.Name = "button_Course";
-            button_Course.Padding = new Padding(10);
-            button_Course.Size = new Size(199, 50);
-            button_Course.TabIndex = 2;
-            button_Course.Text = "Course";
-            button_Course.TextAlign = ContentAlignment.MiddleLeft;
-            button_Course.UseVisualStyleBackColor = true;
-            button_Course.Click += button_Course_Click;
+            button_Subject.Dock = DockStyle.Top;
+            button_Subject.FlatAppearance.BorderSize = 0;
+            button_Subject.FlatStyle = FlatStyle.Flat;
+            button_Subject.ForeColor = Color.White;
+            button_Subject.Location = new Point(0, 407);
+            button_Subject.Margin = new Padding(4);
+            button_Subject.Name = "button_Subject";
+            button_Subject.Padding = new Padding(10);
+            button_Subject.Size = new Size(199, 50);
+            button_Subject.TabIndex = 2;
+            button_Subject.Text = "Subject";
+            button_Subject.TextAlign = ContentAlignment.MiddleLeft;
+            button_Subject.UseVisualStyleBackColor = true;
+            button_Subject.Click += button_Course_Click;
             // 
             // panel_StudentSubMenu
             // 
@@ -250,7 +266,7 @@
             panel_StudentSubMenu.Controls.Add(button_ManageStudent);
             panel_StudentSubMenu.Controls.Add(button_Registration);
             panel_StudentSubMenu.Dock = DockStyle.Top;
-            panel_StudentSubMenu.Location = new Point(0, 166);
+            panel_StudentSubMenu.Location = new Point(0, 196);
             panel_StudentSubMenu.Name = "panel_StudentSubMenu";
             panel_StudentSubMenu.Size = new Size(199, 211);
             panel_StudentSubMenu.TabIndex = 1;
@@ -325,7 +341,7 @@
             Button_Student.FlatAppearance.BorderSize = 0;
             Button_Student.FlatStyle = FlatStyle.Flat;
             Button_Student.ForeColor = Color.White;
-            Button_Student.Location = new Point(0, 116);
+            Button_Student.Location = new Point(0, 146);
             Button_Student.Margin = new Padding(4);
             Button_Student.Name = "Button_Student";
             Button_Student.Padding = new Padding(10);
@@ -338,18 +354,147 @@
             // 
             // panel1_Logo
             // 
+            panel1_Logo.Controls.Add(label4);
+            panel1_Logo.Controls.Add(label3);
+            panel1_Logo.Controls.Add(label2);
             panel1_Logo.Dock = DockStyle.Top;
             panel1_Logo.Location = new Point(0, 0);
             panel1_Logo.Margin = new Padding(4);
             panel1_Logo.Name = "panel1_Logo";
-            panel1_Logo.Size = new Size(199, 116);
+            panel1_Logo.Size = new Size(199, 146);
             panel1_Logo.TabIndex = 1;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Clash Display", 25.8000011F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.White;
+            label2.Location = new Point(67, 34);
+            label2.Name = "label2";
+            label2.Size = new Size(71, 50);
+            label2.TabIndex = 1;
+            label2.Text = "W";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Bold);
+            label3.ForeColor = Color.White;
+            label3.Location = new Point(3, 84);
+            label3.Name = "label3";
+            label3.Size = new Size(158, 26);
+            label3.TabIndex = 1;
+            label3.Text = "Welcome From";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Bold);
+            label4.ForeColor = Color.White;
+            label4.Location = new Point(36, 113);
+            label4.Name = "label4";
+            label4.Size = new Size(157, 26);
+            label4.TabIndex = 2;
+            label4.Text = "Wdemy School";
+            // 
+            // panel_Main
+            // 
+            panel_Main.Controls.Add(panel_Cover);
+            panel_Main.Dock = DockStyle.Fill;
+            panel_Main.Location = new Point(220, 0);
+            panel_Main.Name = "panel_Main";
+            panel_Main.Size = new Size(912, 612);
+            panel_Main.TabIndex = 1;
+            // 
+            // panel_Cover
+            // 
+            panel_Cover.Controls.Add(panel3);
+            panel_Cover.Controls.Add(panel2);
+            panel_Cover.Controls.Add(panel1);
+            panel_Cover.Dock = DockStyle.Fill;
+            panel_Cover.Location = new Point(0, 0);
+            panel_Cover.Name = "panel_Cover";
+            panel_Cover.Size = new Size(912, 612);
+            panel_Cover.TabIndex = 0;
+            // 
+            // panel1
+            // 
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(912, 73);
+            panel1.TabIndex = 0;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.FromArgb(0, 71, 160);
+            panel2.Controls.Add(label_Role);
+            panel2.Controls.Add(label_User);
+            panel2.Controls.Add(label5);
+            panel2.Controls.Add(label1);
+            panel2.Dock = DockStyle.Top;
+            panel2.Location = new Point(0, 73);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(912, 73);
+            panel2.TabIndex = 1;
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.FromArgb(0, 71, 160);
+            panel3.Dock = DockStyle.Bottom;
+            panel3.Location = new Point(0, 539);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(912, 73);
+            panel3.TabIndex = 2;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.ForeColor = Color.White;
+            label1.Location = new Point(59, 11);
+            label1.Name = "label1";
+            label1.Size = new Size(111, 26);
+            label1.TabIndex = 0;
+            label1.Text = "Welcome : ";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(106, 37);
+            label5.Name = "label5";
+            label5.Size = new Size(64, 26);
+            label5.TabIndex = 1;
+            label5.Text = "Role : ";
+            // 
+            // label_User
+            // 
+            label_User.AutoSize = true;
+            label_User.ForeColor = Color.White;
+            label_User.Location = new Point(176, 11);
+            label_User.Name = "label_User";
+            label_User.Size = new Size(83, 26);
+            label_User.TabIndex = 2;
+            label_User.Text = "Wdemy";
+            label_User.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // label_Role
+            // 
+            label_Role.AutoSize = true;
+            label_Role.ForeColor = Color.White;
+            label_Role.Location = new Point(176, 37);
+            label_Role.Name = "label_Role";
+            label_Role.Size = new Size(71, 26);
+            label_Role.TabIndex = 3;
+            label_Role.Text = "Admin";
+            label_Role.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1132, 603);
+            ClientSize = new Size(1132, 612);
+            Controls.Add(panel_Main);
             Controls.Add(panel_slide);
             Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
@@ -361,6 +506,12 @@
             panel_ScoreSubMenu.ResumeLayout(false);
             panel_CourseSubMenu.ResumeLayout(false);
             panel_StudentSubMenu.ResumeLayout(false);
+            panel1_Logo.ResumeLayout(false);
+            panel1_Logo.PerformLayout();
+            panel_Main.ResumeLayout(false);
+            panel_Cover.ResumeLayout(false);
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -381,9 +532,21 @@
         private Button button_Score;
         private Panel panel_CourseSubMenu;
         private Button Button_CoursePrint;
-        private Button button_ManageCourse;
-        private Button button_NewCourse;
-        private Button button_Course;
+        private Button button_ManageSubject;
+        private Button button_NewSubject;
+        private Button button_Subject;
         private Button button_Exit;
+        private Label label2;
+        private Label label4;
+        private Label label3;
+        private Panel panel_Main;
+        private Panel panel_Cover;
+        private Panel panel3;
+        private Panel panel2;
+        private Panel panel1;
+        private Label label_Role;
+        private Label label_User;
+        private Label label5;
+        private Label label1;
     }
 }
