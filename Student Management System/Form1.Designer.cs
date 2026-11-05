@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             panel_slide = new Panel();
             button_Exit = new Button();
             panel_ScoreSubMenu = new Panel();
@@ -47,18 +48,27 @@
             button_Registration = new Button();
             Button_Student = new Button();
             panel1_Logo = new Panel();
-            label2 = new Label();
-            label3 = new Label();
             label4 = new Label();
+            label2 = new Label();
             panel_Main = new Panel();
             panel_Cover = new Panel();
-            panel1 = new Panel();
-            panel2 = new Panel();
+            pictureBox2 = new PictureBox();
             panel3 = new Panel();
-            label1 = new Label();
-            label5 = new Label();
-            label_User = new Label();
+            label11 = new Label();
+            label9 = new Label();
+            label10 = new Label();
+            comboBox1 = new ComboBox();
+            label8 = new Label();
+            label7 = new Label();
+            label6 = new Label();
+            panel2 = new Panel();
+            pictureBox1 = new PictureBox();
             label_Role = new Label();
+            label_User = new Label();
+            label5 = new Label();
+            label1 = new Label();
+            panel1 = new Panel();
+            label12 = new Label();
             panel_slide.SuspendLayout();
             panel_ScoreSubMenu.SuspendLayout();
             panel_CourseSubMenu.SuspendLayout();
@@ -66,7 +76,11 @@
             panel1_Logo.SuspendLayout();
             panel_Main.SuspendLayout();
             panel_Cover.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            panel3.SuspendLayout();
             panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // panel_slide
@@ -355,7 +369,6 @@
             // panel1_Logo
             // 
             panel1_Logo.Controls.Add(label4);
-            panel1_Logo.Controls.Add(label3);
             panel1_Logo.Controls.Add(label2);
             panel1_Logo.Dock = DockStyle.Top;
             panel1_Logo.Location = new Point(0, 0);
@@ -363,6 +376,17 @@
             panel1_Logo.Name = "panel1_Logo";
             panel1_Logo.Size = new Size(199, 146);
             panel1_Logo.TabIndex = 1;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Bold);
+            label4.ForeColor = Color.White;
+            label4.Location = new Point(24, 84);
+            label4.Name = "label4";
+            label4.Size = new Size(157, 26);
+            label4.TabIndex = 2;
+            label4.Text = "Wdemy School";
             // 
             // label2
             // 
@@ -375,28 +399,6 @@
             label2.TabIndex = 1;
             label2.Text = "W";
             // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Bold);
-            label3.ForeColor = Color.White;
-            label3.Location = new Point(3, 84);
-            label3.Name = "label3";
-            label3.Size = new Size(158, 26);
-            label3.TabIndex = 1;
-            label3.Text = "Welcome From";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Bold);
-            label4.ForeColor = Color.White;
-            label4.Location = new Point(36, 113);
-            label4.Name = "label4";
-            label4.Size = new Size(157, 26);
-            label4.TabIndex = 2;
-            label4.Text = "Wdemy School";
-            // 
             // panel_Main
             // 
             panel_Main.Controls.Add(panel_Cover);
@@ -408,6 +410,7 @@
             // 
             // panel_Cover
             // 
+            panel_Cover.Controls.Add(pictureBox2);
             panel_Cover.Controls.Add(panel3);
             panel_Cover.Controls.Add(panel2);
             panel_Cover.Controls.Add(panel1);
@@ -417,17 +420,111 @@
             panel_Cover.Size = new Size(912, 612);
             panel_Cover.TabIndex = 0;
             // 
-            // panel1
+            // pictureBox2
             // 
-            panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(912, 73);
-            panel1.TabIndex = 0;
+            pictureBox2.Anchor = AnchorStyles.None;
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(7, 159);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(893, 367);
+            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox2.TabIndex = 4;
+            pictureBox2.TabStop = false;
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.FromArgb(0, 71, 160);
+            panel3.Controls.Add(label11);
+            panel3.Controls.Add(label9);
+            panel3.Controls.Add(label10);
+            panel3.Controls.Add(comboBox1);
+            panel3.Controls.Add(label8);
+            panel3.Controls.Add(label7);
+            panel3.Controls.Add(label6);
+            panel3.Dock = DockStyle.Bottom;
+            panel3.Location = new Point(0, 532);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(912, 80);
+            panel3.TabIndex = 2;
+            // 
+            // label11
+            // 
+            label11.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            label11.AutoSize = true;
+            label11.ForeColor = Color.White;
+            label11.Location = new Point(473, 8);
+            label11.Name = "label11";
+            label11.Size = new Size(137, 26);
+            label11.TabIndex = 6;
+            label11.Text = "Select Class : ";
+            // 
+            // label9
+            // 
+            label9.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            label9.AutoSize = true;
+            label9.ForeColor = Color.White;
+            label9.Location = new Point(747, 49);
+            label9.Name = "label9";
+            label9.Size = new Size(92, 26);
+            label9.TabIndex = 5;
+            label9.Text = "Female : ";
+            // 
+            // label10
+            // 
+            label10.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            label10.AutoSize = true;
+            label10.ForeColor = Color.White;
+            label10.Location = new Point(616, 49);
+            label10.Name = "label10";
+            label10.Size = new Size(69, 26);
+            label10.TabIndex = 4;
+            label10.Text = "Male : ";
+            // 
+            // comboBox1
+            // 
+            comboBox1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(616, 3);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(225, 34);
+            comboBox1.TabIndex = 3;
+            // 
+            // label8
+            // 
+            label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label8.AutoSize = true;
+            label8.ForeColor = Color.White;
+            label8.Location = new Point(190, 46);
+            label8.Name = "label8";
+            label8.Size = new Size(92, 26);
+            label8.TabIndex = 3;
+            label8.Text = "Female : ";
+            // 
+            // label7
+            // 
+            label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label7.AutoSize = true;
+            label7.ForeColor = Color.White;
+            label7.Location = new Point(59, 46);
+            label7.Name = "label7";
+            label7.Size = new Size(69, 26);
+            label7.TabIndex = 2;
+            label7.Text = "Male : ";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.ForeColor = Color.White;
+            label6.Location = new Point(59, 4);
+            label6.Name = "label6";
+            label6.Size = new Size(159, 26);
+            label6.TabIndex = 1;
+            label6.Text = "Total Students : ";
             // 
             // panel2
             // 
             panel2.BackColor = Color.FromArgb(0, 71, 160);
+            panel2.Controls.Add(pictureBox1);
             panel2.Controls.Add(label_Role);
             panel2.Controls.Add(label_User);
             panel2.Controls.Add(label5);
@@ -435,37 +532,29 @@
             panel2.Dock = DockStyle.Top;
             panel2.Location = new Point(0, 73);
             panel2.Name = "panel2";
-            panel2.Size = new Size(912, 73);
+            panel2.Size = new Size(912, 80);
             panel2.TabIndex = 1;
             // 
-            // panel3
+            // pictureBox1
             // 
-            panel3.BackColor = Color.FromArgb(0, 71, 160);
-            panel3.Dock = DockStyle.Bottom;
-            panel3.Location = new Point(0, 539);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(912, 73);
-            panel3.TabIndex = 2;
+            pictureBox1.Image = Properties.Resources._4b15cbd51b13849bf28a8304d0ade142;
+            pictureBox1.Location = new Point(775, 9);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(125, 62);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 3;
+            pictureBox1.TabStop = false;
             // 
-            // label1
+            // label_Role
             // 
-            label1.AutoSize = true;
-            label1.ForeColor = Color.White;
-            label1.Location = new Point(59, 11);
-            label1.Name = "label1";
-            label1.Size = new Size(111, 26);
-            label1.TabIndex = 0;
-            label1.Text = "Welcome : ";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.ForeColor = Color.White;
-            label5.Location = new Point(106, 37);
-            label5.Name = "label5";
-            label5.Size = new Size(64, 26);
-            label5.TabIndex = 1;
-            label5.Text = "Role : ";
+            label_Role.AutoSize = true;
+            label_Role.ForeColor = Color.White;
+            label_Role.Location = new Point(176, 37);
+            label_Role.Name = "label_Role";
+            label_Role.Size = new Size(71, 26);
+            label_Role.TabIndex = 3;
+            label_Role.Text = "Admin";
+            label_Role.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label_User
             // 
@@ -478,16 +567,45 @@
             label_User.Text = "Wdemy";
             label_User.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // label_Role
+            // label5
             // 
-            label_Role.AutoSize = true;
-            label_Role.ForeColor = Color.White;
-            label_Role.Location = new Point(176, 37);
-            label_Role.Name = "label_Role";
-            label_Role.Size = new Size(71, 26);
-            label_Role.TabIndex = 3;
-            label_Role.Text = "Admin";
-            label_Role.TextAlign = ContentAlignment.MiddleCenter;
+            label5.AutoSize = true;
+            label5.ForeColor = Color.White;
+            label5.Location = new Point(106, 37);
+            label5.Name = "label5";
+            label5.Size = new Size(64, 26);
+            label5.TabIndex = 1;
+            label5.Text = "Role : ";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.ForeColor = Color.White;
+            label1.Location = new Point(59, 11);
+            label1.Name = "label1";
+            label1.Size = new Size(111, 26);
+            label1.TabIndex = 0;
+            label1.Text = "Welcome : ";
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(label12);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(912, 73);
+            panel1.TabIndex = 0;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label12.ForeColor = Color.FromArgb(0, 71, 160);
+            label12.Location = new Point(17, 25);
+            label12.Name = "label12";
+            label12.Size = new Size(355, 26);
+            label12.TabIndex = 1;
+            label12.Text = "Wdemy International School, Lagos";
             // 
             // Form1
             // 
@@ -510,8 +628,14 @@
             panel1_Logo.PerformLayout();
             panel_Main.ResumeLayout(false);
             panel_Cover.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -538,7 +662,6 @@
         private Button button_Exit;
         private Label label2;
         private Label label4;
-        private Label label3;
         private Panel panel_Main;
         private Panel panel_Cover;
         private Panel panel3;
@@ -548,5 +671,15 @@
         private Label label_User;
         private Label label5;
         private Label label1;
+        private PictureBox pictureBox2;
+        private Label label11;
+        private Label label9;
+        private Label label10;
+        private ComboBox comboBox1;
+        private Label label8;
+        private Label label7;
+        private Label label6;
+        private PictureBox pictureBox1;
+        private Label label12;
     }
 }
