@@ -72,9 +72,17 @@ namespace Student_Management_System
 
                     int born_year = BirthDate.Value.Year;
                     int this_year = DateTime.Now.Year;
-                    if ((this_year - born_year) < 10 || (this_year - born_year) > 100)
+
+                    int studentAge = this_year - born_year;
+
+                    if (studentAge < 10 || studentAge > 100)
                     {
-                        MessageBox.Show("The student age must be between 10 and 100", "Invalid Birthdate", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("The student age must be between 10 and 100",
+                            "Invalid Birthdate",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+
+                        return;
                     }
 
                     cmd.ExecuteNonQuery();
