@@ -45,7 +45,7 @@ namespace Student_Management_System
                 return;
             }
 
-            if (TextBox_FirstName.Text == "" || TextBox_LastName.Text == "" || TextBox_Address.Text == "" || TextBox_Phone.Text == "" ||PictureBox_Photo.Image == null )
+            if (TextBox_FirstName.Text == "" || TextBox_LastName.Text == "" || TextBox_Address.Text == "" || TextBox_Phone.Text == "" || PictureBox_Photo.Image == null)
             {
                 MessageBox.Show("Missing Information");
             }
@@ -70,13 +70,26 @@ namespace Student_Management_System
                     cmd.Parameters.AddWithValue("@ADR", TextBox_Address.Text);
                     cmd.Parameters.Add("@PHT", SqlDbType.VarBinary, -1).Value = photoBytes;
 
+                    int born_year = BirthDate.Value.Year;
+                    int this_year = DateTime.Now.Year;
+                    if ((this_year - born_year) < 10 || (this_year - born_year) > 100)
+                    {
+                        MessageBox.Show("The student age must be between 10 and 100", "Invalid Birthdate", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Student Registered!!!");
                     Con.Close();
                     Clear();
 
+
+                    // TODO 
+                    // Check using AI for,
+                    // 1. User ID is not starting at One
+                    // 2. To prevent entries from happening when age is not between 10 - 100 
+
                 }
-                catch(Exception ex)
+                catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message);
                 }
@@ -87,6 +100,22 @@ namespace Student_Management_System
                         Con.Close();
                     }
                 }
+            }
+        }
+
+        private void button_Clear_Click(object sender, EventArgs e)
+        {
+            Clear();
+        }
+
+        private void button_Upload_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog opf = new OpenFileDialog();
+            opf.Filter = "Select Photo(*.jpg;*.png;*.gif)|*.jpg;*.png;*.gif";
+
+            if(opf.ShowDialog() == DialogResult.OK)
+            {
+                PictureBox_Photo.Image = Image.FromFile(opf.FileName);
             }
         }
     }
