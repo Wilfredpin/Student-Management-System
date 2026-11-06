@@ -14,5 +14,10 @@ namespace Student_Management_System
         {
             InitializeComponent();
         }
+
+        private void textBox4_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
