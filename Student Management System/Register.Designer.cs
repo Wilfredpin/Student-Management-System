@@ -32,27 +32,27 @@
             DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             label1 = new Label();
-            textBox1 = new TextBox();
+            TextBox_FirstName = new TextBox();
             guna2DataGridView1 = new Guna.UI2.WinForms.Guna2DataGridView();
-            textBox2 = new TextBox();
+            TextBox_LastName = new TextBox();
             label2 = new Label();
             label3 = new Label();
-            dateTimePicker1 = new DateTimePicker();
+            BirthDate = new DateTimePicker();
             label4 = new Label();
-            radioButton1 = new RadioButton();
-            radioButton2 = new RadioButton();
+            radioButton_Male = new RadioButton();
+            radioButton_Female = new RadioButton();
             label5 = new Label();
-            textBox3 = new TextBox();
-            pictureBox1 = new PictureBox();
-            button1 = new Button();
-            textBox4 = new TextBox();
+            TextBox_Address = new TextBox();
+            PictureBox_Photo = new PictureBox();
+            button_Upload = new Button();
+            TextBox_Phone = new TextBox();
             label6 = new Label();
-            button2 = new Button();
-            button3 = new Button();
+            button_Clear = new Button();
+            button_Add = new Button();
             panel1 = new Panel();
             label7 = new Label();
             ((System.ComponentModel.ISupportInitialize)guna2DataGridView1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)PictureBox_Photo).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -67,12 +67,12 @@
             label1.TabIndex = 1;
             label1.Text = "First Name :";
             // 
-            // textBox1
+            // TextBox_FirstName
             // 
-            textBox1.Location = new Point(166, 403);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(198, 34);
-            textBox1.TabIndex = 2;
+            TextBox_FirstName.Location = new Point(166, 403);
+            TextBox_FirstName.Name = "TextBox_FirstName";
+            TextBox_FirstName.Size = new Size(198, 34);
+            TextBox_FirstName.TabIndex = 2;
             // 
             // guna2DataGridView1
             // 
@@ -87,7 +87,8 @@
             dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
             guna2DataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
-            guna2DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            guna2DataGridView1.ColumnHeadersHeight = 4;
+            guna2DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle6.BackColor = Color.White;
             dataGridViewCellStyle6.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -106,17 +107,16 @@
             guna2DataGridView1.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             guna2DataGridView1.ThemeStyle.BackColor = Color.Gainsboro;
             guna2DataGridView1.ThemeStyle.HeaderStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            guna2DataGridView1.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             guna2DataGridView1.ThemeStyle.HeaderStyle.Height = 4;
             guna2DataGridView1.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             guna2DataGridView1.ThemeStyle.RowsStyle.Height = 29;
             // 
-            // textBox2
+            // TextBox_LastName
             // 
-            textBox2.Location = new Point(528, 403);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(198, 34);
-            textBox2.TabIndex = 5;
+            TextBox_LastName.Location = new Point(528, 403);
+            TextBox_LastName.Name = "TextBox_LastName";
+            TextBox_LastName.Size = new Size(198, 34);
+            TextBox_LastName.TabIndex = 5;
             // 
             // label2
             // 
@@ -141,12 +141,12 @@
             label3.Text = "Date Of Birth :";
             label3.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // dateTimePicker1
+            // BirthDate
             // 
-            dateTimePicker1.Location = new Point(166, 467);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(236, 34);
-            dateTimePicker1.TabIndex = 7;
+            BirthDate.Location = new Point(166, 467);
+            BirthDate.Name = "BirthDate";
+            BirthDate.Size = new Size(236, 34);
+            BirthDate.TabIndex = 7;
             // 
             // label4
             // 
@@ -159,31 +159,31 @@
             label4.TabIndex = 8;
             label4.Text = "Gender :";
             // 
-            // radioButton1
+            // radioButton_Male
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
-            radioButton1.ForeColor = Color.FromArgb(0, 71, 160);
-            radioButton1.Location = new Point(528, 467);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(78, 30);
-            radioButton1.TabIndex = 9;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "Male";
-            radioButton1.UseVisualStyleBackColor = true;
+            radioButton_Male.AutoSize = true;
+            radioButton_Male.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
+            radioButton_Male.ForeColor = Color.FromArgb(0, 71, 160);
+            radioButton_Male.Location = new Point(528, 467);
+            radioButton_Male.Name = "radioButton_Male";
+            radioButton_Male.Size = new Size(78, 30);
+            radioButton_Male.TabIndex = 9;
+            radioButton_Male.TabStop = true;
+            radioButton_Male.Text = "Male";
+            radioButton_Male.UseVisualStyleBackColor = true;
             // 
-            // radioButton2
+            // radioButton_Female
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
-            radioButton2.ForeColor = Color.FromArgb(0, 71, 160);
-            radioButton2.Location = new Point(610, 467);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(103, 30);
-            radioButton2.TabIndex = 10;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "Female";
-            radioButton2.UseVisualStyleBackColor = true;
+            radioButton_Female.AutoSize = true;
+            radioButton_Female.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
+            radioButton_Female.ForeColor = Color.FromArgb(0, 71, 160);
+            radioButton_Female.Location = new Point(610, 467);
+            radioButton_Female.Name = "radioButton_Female";
+            radioButton_Female.Size = new Size(103, 30);
+            radioButton_Female.TabIndex = 10;
+            radioButton_Female.TabStop = true;
+            radioButton_Female.Text = "Female";
+            radioButton_Female.UseVisualStyleBackColor = true;
             // 
             // label5
             // 
@@ -197,41 +197,41 @@
             label5.Text = "Address :";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // textBox3
+            // TextBox_Address
             // 
-            textBox3.Location = new Point(166, 522);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(560, 34);
-            textBox3.TabIndex = 12;
+            TextBox_Address.Location = new Point(166, 522);
+            TextBox_Address.Name = "TextBox_Address";
+            TextBox_Address.Size = new Size(560, 34);
+            TextBox_Address.TabIndex = 12;
             // 
-            // pictureBox1
+            // PictureBox_Photo
             // 
-            pictureBox1.Location = new Point(771, 406);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(143, 119);
-            pictureBox1.TabIndex = 13;
-            pictureBox1.TabStop = false;
+            PictureBox_Photo.Location = new Point(771, 406);
+            PictureBox_Photo.Name = "PictureBox_Photo";
+            PictureBox_Photo.Size = new Size(143, 119);
+            PictureBox_Photo.TabIndex = 13;
+            PictureBox_Photo.TabStop = false;
             // 
-            // button1
+            // button_Upload
             // 
-            button1.BackColor = Color.LightGray;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.FromArgb(0, 71, 160);
-            button1.Location = new Point(771, 531);
-            button1.Name = "button1";
-            button1.Size = new Size(143, 44);
-            button1.TabIndex = 14;
-            button1.Text = "Upload";
-            button1.UseVisualStyleBackColor = false;
+            button_Upload.BackColor = Color.LightGray;
+            button_Upload.FlatStyle = FlatStyle.Flat;
+            button_Upload.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_Upload.ForeColor = Color.FromArgb(0, 71, 160);
+            button_Upload.Location = new Point(771, 531);
+            button_Upload.Name = "button_Upload";
+            button_Upload.Size = new Size(143, 44);
+            button_Upload.TabIndex = 14;
+            button_Upload.Text = "Upload";
+            button_Upload.UseVisualStyleBackColor = false;
             // 
-            // textBox4
+            // TextBox_Phone
             // 
-            textBox4.Location = new Point(166, 564);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(212, 34);
-            textBox4.TabIndex = 16;
-            textBox4.TextChanged += textBox4_TextChanged;
+            TextBox_Phone.Location = new Point(166, 564);
+            TextBox_Phone.Name = "TextBox_Phone";
+            TextBox_Phone.Size = new Size(212, 34);
+            TextBox_Phone.TabIndex = 16;
+            TextBox_Phone.TextChanged += textBox4_TextChanged;
             // 
             // label6
             // 
@@ -243,33 +243,33 @@
             label6.Size = new Size(82, 26);
             label6.TabIndex = 15;
             label6.Text = "Phone :";
-            label6.Click += this.label6_Click;
             // 
-            // button2
+            // button_Clear
             // 
-            button2.BackColor = Color.Maroon;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(624, 644);
-            button2.Name = "button2";
-            button2.Size = new Size(143, 44);
-            button2.TabIndex = 17;
-            button2.Text = "Clear";
-            button2.UseVisualStyleBackColor = false;
+            button_Clear.BackColor = Color.Maroon;
+            button_Clear.FlatStyle = FlatStyle.Flat;
+            button_Clear.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_Clear.ForeColor = Color.White;
+            button_Clear.Location = new Point(624, 644);
+            button_Clear.Name = "button_Clear";
+            button_Clear.Size = new Size(143, 44);
+            button_Clear.TabIndex = 17;
+            button_Clear.Text = "Clear";
+            button_Clear.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // button_Add
             // 
-            button3.BackColor = Color.FromArgb(0, 71, 160);
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.ForeColor = Color.White;
-            button3.Location = new Point(771, 644);
-            button3.Name = "button3";
-            button3.Size = new Size(143, 44);
-            button3.TabIndex = 18;
-            button3.Text = "Add";
-            button3.UseVisualStyleBackColor = false;
+            button_Add.BackColor = Color.FromArgb(0, 71, 160);
+            button_Add.FlatStyle = FlatStyle.Flat;
+            button_Add.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_Add.ForeColor = Color.White;
+            button_Add.Location = new Point(771, 644);
+            button_Add.Name = "button_Add";
+            button_Add.Size = new Size(143, 44);
+            button_Add.TabIndex = 18;
+            button_Add.Text = "Add";
+            button_Add.UseVisualStyleBackColor = false;
+            button_Add.Click += button_Add_Click;
             // 
             // panel1
             // 
@@ -299,23 +299,23 @@
             BackColor = Color.White;
             ClientSize = new Size(934, 693);
             Controls.Add(panel1);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(textBox4);
+            Controls.Add(button_Add);
+            Controls.Add(button_Clear);
+            Controls.Add(TextBox_Phone);
             Controls.Add(label6);
-            Controls.Add(button1);
-            Controls.Add(pictureBox1);
-            Controls.Add(textBox3);
+            Controls.Add(button_Upload);
+            Controls.Add(PictureBox_Photo);
+            Controls.Add(TextBox_Address);
             Controls.Add(label5);
-            Controls.Add(radioButton2);
-            Controls.Add(radioButton1);
+            Controls.Add(radioButton_Female);
+            Controls.Add(radioButton_Male);
             Controls.Add(label4);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(BirthDate);
             Controls.Add(label3);
-            Controls.Add(textBox2);
+            Controls.Add(TextBox_LastName);
             Controls.Add(label2);
             Controls.Add(guna2DataGridView1);
-            Controls.Add(textBox1);
+            Controls.Add(TextBox_FirstName);
             Controls.Add(label1);
             Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -324,7 +324,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Register";
             ((System.ComponentModel.ISupportInitialize)guna2DataGridView1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)PictureBox_Photo).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -333,23 +333,23 @@
 
         #endregion
         private Label label1;
-        private TextBox textBox1;
+        private TextBox TextBox_FirstName;
         private Guna.UI2.WinForms.Guna2DataGridView guna2DataGridView1;
-        private TextBox textBox2;
+        private TextBox TextBox_LastName;
         private Label label2;
         private Label label3;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker BirthDate;
         private Label label4;
-        private RadioButton radioButton1;
-        private RadioButton radioButton2;
+        private RadioButton radioButton_Male;
+        private RadioButton radioButton_Female;
         private Label label5;
-        private TextBox textBox3;
-        private PictureBox pictureBox1;
-        private Button button1;
-        private TextBox textBox4;
+        private TextBox TextBox_Address;
+        private PictureBox PictureBox_Photo;
+        private Button button_Upload;
+        private TextBox TextBox_Phone;
         private Label label6;
-        private Button button2;
-        private Button button3;
+        private Button button_Clear;
+        private Button button_Add;
         private Panel panel1;
         private Label label7;
     }
