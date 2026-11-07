@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             panel_slide = new Panel();
+            button1 = new Button();
             button_Dashboard = new Button();
             panel_ScoreSubMenu = new Panel();
             button_ScorePrint = new Button();
@@ -58,9 +59,9 @@
             label9 = new Label();
             label10 = new Label();
             comboBox1 = new ComboBox();
-            label8 = new Label();
-            label7 = new Label();
-            label6 = new Label();
+            label_FemaleStudent = new Label();
+            label_MaleStudent = new Label();
+            label_TotalStudent = new Label();
             panel2 = new Panel();
             pictureBox1 = new PictureBox();
             label_Role = new Label();
@@ -69,7 +70,6 @@
             label1 = new Label();
             panel1 = new Panel();
             label12 = new Label();
-            button1 = new Button();
             panel_slide.SuspendLayout();
             panel_ScoreSubMenu.SuspendLayout();
             panel_CourseSubMenu.SuspendLayout();
@@ -103,6 +103,22 @@
             panel_slide.Name = "panel_slide";
             panel_slide.Size = new Size(220, 693);
             panel_slide.TabIndex = 0;
+            // 
+            // button1
+            // 
+            button1.Dock = DockStyle.Top;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(0, 874);
+            button1.Margin = new Padding(4);
+            button1.Name = "button1";
+            button1.Padding = new Padding(10);
+            button1.Size = new Size(199, 50);
+            button1.TabIndex = 7;
+            button1.Text = "Student";
+            button1.TextAlign = ContentAlignment.MiddleLeft;
+            button1.UseVisualStyleBackColor = true;
             // 
             // button_Dashboard
             // 
@@ -441,9 +457,9 @@
             panel3.Controls.Add(label9);
             panel3.Controls.Add(label10);
             panel3.Controls.Add(comboBox1);
-            panel3.Controls.Add(label8);
-            panel3.Controls.Add(label7);
-            panel3.Controls.Add(label6);
+            panel3.Controls.Add(label_FemaleStudent);
+            panel3.Controls.Add(label_MaleStudent);
+            panel3.Controls.Add(label_TotalStudent);
             panel3.Dock = DockStyle.Bottom;
             panel3.Location = new Point(0, 613);
             panel3.Name = "panel3";
@@ -492,37 +508,37 @@
             comboBox1.Size = new Size(225, 34);
             comboBox1.TabIndex = 3;
             // 
-            // label8
+            // label_FemaleStudent
             // 
-            label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label8.AutoSize = true;
-            label8.ForeColor = Color.White;
-            label8.Location = new Point(190, 46);
-            label8.Name = "label8";
-            label8.Size = new Size(92, 26);
-            label8.TabIndex = 3;
-            label8.Text = "Female : ";
+            label_FemaleStudent.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label_FemaleStudent.AutoSize = true;
+            label_FemaleStudent.ForeColor = Color.White;
+            label_FemaleStudent.Location = new Point(190, 46);
+            label_FemaleStudent.Name = "label_FemaleStudent";
+            label_FemaleStudent.Size = new Size(92, 26);
+            label_FemaleStudent.TabIndex = 3;
+            label_FemaleStudent.Text = "Female : ";
             // 
-            // label7
+            // label_MaleStudent
             // 
-            label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label7.AutoSize = true;
-            label7.ForeColor = Color.White;
-            label7.Location = new Point(59, 46);
-            label7.Name = "label7";
-            label7.Size = new Size(69, 26);
-            label7.TabIndex = 2;
-            label7.Text = "Male : ";
+            label_MaleStudent.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label_MaleStudent.AutoSize = true;
+            label_MaleStudent.ForeColor = Color.White;
+            label_MaleStudent.Location = new Point(59, 46);
+            label_MaleStudent.Name = "label_MaleStudent";
+            label_MaleStudent.Size = new Size(69, 26);
+            label_MaleStudent.TabIndex = 2;
+            label_MaleStudent.Text = "Male : ";
             // 
-            // label6
+            // label_TotalStudent
             // 
-            label6.AutoSize = true;
-            label6.ForeColor = Color.White;
-            label6.Location = new Point(59, 4);
-            label6.Name = "label6";
-            label6.Size = new Size(159, 26);
-            label6.TabIndex = 1;
-            label6.Text = "Total Students : ";
+            label_TotalStudent.AutoSize = true;
+            label_TotalStudent.ForeColor = Color.White;
+            label_TotalStudent.Location = new Point(59, 4);
+            label_TotalStudent.Name = "label_TotalStudent";
+            label_TotalStudent.Size = new Size(159, 26);
+            label_TotalStudent.TabIndex = 1;
+            label_TotalStudent.Text = "Total Students : ";
             // 
             // panel2
             // 
@@ -610,22 +626,6 @@
             label12.TabIndex = 1;
             label12.Text = "Wdemy International School, Lagos";
             // 
-            // button1
-            // 
-            button1.Dock = DockStyle.Top;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(0, 874);
-            button1.Margin = new Padding(4);
-            button1.Name = "button1";
-            button1.Padding = new Padding(10);
-            button1.Size = new Size(199, 50);
-            button1.TabIndex = 7;
-            button1.Text = "Student";
-            button1.TextAlign = ContentAlignment.MiddleLeft;
-            button1.UseVisualStyleBackColor = true;
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
@@ -696,9 +696,9 @@
         private Label label9;
         private Label label10;
         private ComboBox comboBox1;
-        private Label label8;
-        private Label label7;
-        private Label label6;
+        private Label label_FemaleStudent;
+        private Label label_MaleStudent;
+        private Label label_TotalStudent;
         private PictureBox pictureBox1;
         private Label label12;
         private Button button1;

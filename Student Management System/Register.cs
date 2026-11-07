@@ -136,7 +136,7 @@ namespace Student_Management_System
             DataGridView_Student.DataSource = student.GetStudentList();
             DataGridViewImageColumn imageColumn = new DataGridViewImageColumn();
             imageColumn = (DataGridViewImageColumn)DataGridView_Student.Columns[7];
-            imageColumn.ImageLayout = DataGridViewImageCellLayout.Stretch;
+            imageColumn.ImageLayout = DataGridViewImageCellLayout.Zoom;
         }
     }
 }

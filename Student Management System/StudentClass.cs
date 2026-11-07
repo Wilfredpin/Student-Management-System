@@ -17,5 +17,33 @@ namespace Student_Management_System
             sda.Fill(dt);
             return dt;
         }
+
+        // Create a function to execute the count query(total, male, female)
+        public string ExeCount (string query)
+        {
+            SqlCommand cmd = new SqlCommand(query, Con);
+            Con.Open();
+            string count = cmd.ExecuteScalar().ToString();
+            Con.Close();
+            return count;
+        }
+
+        // to get the total student
+        public string TotalStudent()
+        {
+            return ExeCount("SELECT COUNT (*) FROM StudentTbl");
+        }
+
+        // to get the male total 
+        public string MaleStudent()
+        {
+            return ExeCount("SELECT COUNT (*) FROM StudentTbl WHERE Gender = 'Male'");
+        }
+
+        // to get the female total 
+        public string FemaleStudent()
+        {
+            return ExeCount("SELECT COUNT (*) FROM StudentTbl WHERE Gender = 'Female'");
+        }
     }
 }

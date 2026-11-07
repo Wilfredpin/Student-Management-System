@@ -2,6 +2,7 @@ namespace Student_Management_System
 {
     public partial class MainForm : Form
     {
+        StudentClass student = new StudentClass();
         public MainForm()
         {
             InitializeComponent();
@@ -62,7 +63,7 @@ namespace Student_Management_System
 
         private void button_ManageStudent_Click(object sender, EventArgs e)
         {
-            //..
+            OpenChildForm(new ManageStudentForm());
             //..Your code
             //..
             HideSubMenu();
@@ -145,7 +146,10 @@ namespace Student_Management_System
 
         private void MainForm_Load(object sender, EventArgs e)
         {
-
+            // Display the values
+            label_TotalStudent.Text = "Total Students : " + student.TotalStudent();
+            label_MaleStudent.Text = "Male : " + student.MaleStudent();
+            label_FemaleStudent.Text = "Female : " + student.FemaleStudent();
         }
 
         //To show register form in mainform
