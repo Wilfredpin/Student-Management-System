@@ -33,7 +33,7 @@
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             label1 = new Label();
             TextBox_FirstName = new TextBox();
-            guna2DataGridView1 = new Guna.UI2.WinForms.Guna2DataGridView();
+            DataGridView_Student = new Guna.UI2.WinForms.Guna2DataGridView();
             TextBox_LastName = new TextBox();
             label2 = new Label();
             label3 = new Label();
@@ -51,7 +51,8 @@
             button_Add = new Button();
             panel1 = new Panel();
             label7 = new Label();
-            ((System.ComponentModel.ISupportInitialize)guna2DataGridView1).BeginInit();
+            panel2 = new Panel();
+            ((System.ComponentModel.ISupportInitialize)DataGridView_Student).BeginInit();
             ((System.ComponentModel.ISupportInitialize)PictureBox_Photo).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -61,7 +62,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label1.ForeColor = Color.FromArgb(0, 71, 160);
-            label1.Location = new Point(35, 406);
+            label1.Location = new Point(35, 407);
             label1.Name = "label1";
             label1.Size = new Size(125, 26);
             label1.TabIndex = 1;
@@ -69,16 +70,18 @@
             // 
             // TextBox_FirstName
             // 
-            TextBox_FirstName.Location = new Point(166, 403);
+            TextBox_FirstName.Location = new Point(166, 404);
             TextBox_FirstName.Name = "TextBox_FirstName";
             TextBox_FirstName.Size = new Size(198, 34);
             TextBox_FirstName.TabIndex = 2;
             // 
-            // guna2DataGridView1
+            // DataGridView_Student
             // 
+            DataGridView_Student.AllowUserToAddRows = false;
+            DataGridView_Student.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = Color.White;
-            guna2DataGridView1.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            guna2DataGridView1.BackgroundColor = Color.Gainsboro;
+            DataGridView_Student.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            DataGridView_Student.BackgroundColor = Color.Gainsboro;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
             dataGridViewCellStyle2.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -86,9 +89,9 @@
             dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            guna2DataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            guna2DataGridView1.ColumnHeadersHeight = 4;
-            guna2DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            DataGridView_Student.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            DataGridView_Student.ColumnHeadersHeight = 24;
+            DataGridView_Student.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -96,24 +99,25 @@
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            guna2DataGridView1.DefaultCellStyle = dataGridViewCellStyle3;
-            guna2DataGridView1.GridColor = Color.FromArgb(231, 229, 255);
-            guna2DataGridView1.Location = new Point(12, 99);
-            guna2DataGridView1.Name = "guna2DataGridView1";
-            guna2DataGridView1.RowHeadersVisible = false;
-            guna2DataGridView1.RowHeadersWidth = 51;
-            guna2DataGridView1.Size = new Size(902, 284);
-            guna2DataGridView1.TabIndex = 3;
-            guna2DataGridView1.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            guna2DataGridView1.ThemeStyle.BackColor = Color.Gainsboro;
-            guna2DataGridView1.ThemeStyle.HeaderStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            guna2DataGridView1.ThemeStyle.HeaderStyle.Height = 4;
-            guna2DataGridView1.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            guna2DataGridView1.ThemeStyle.RowsStyle.Height = 29;
+            DataGridView_Student.DefaultCellStyle = dataGridViewCellStyle3;
+            DataGridView_Student.GridColor = Color.FromArgb(231, 229, 255);
+            DataGridView_Student.Location = new Point(12, 99);
+            DataGridView_Student.Name = "DataGridView_Student";
+            DataGridView_Student.RowHeadersVisible = false;
+            DataGridView_Student.RowHeadersWidth = 51;
+            DataGridView_Student.RowTemplate.Height = 80;
+            DataGridView_Student.Size = new Size(902, 284);
+            DataGridView_Student.TabIndex = 3;
+            DataGridView_Student.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
+            DataGridView_Student.ThemeStyle.BackColor = Color.Gainsboro;
+            DataGridView_Student.ThemeStyle.HeaderStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            DataGridView_Student.ThemeStyle.HeaderStyle.Height = 24;
+            DataGridView_Student.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            DataGridView_Student.ThemeStyle.RowsStyle.Height = 80;
             // 
             // TextBox_LastName
             // 
-            TextBox_LastName.Location = new Point(528, 403);
+            TextBox_LastName.Location = new Point(528, 404);
             TextBox_LastName.Name = "TextBox_LastName";
             TextBox_LastName.Size = new Size(198, 34);
             TextBox_LastName.TabIndex = 5;
@@ -123,7 +127,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label2.ForeColor = Color.FromArgb(0, 71, 160);
-            label2.Location = new Point(401, 406);
+            label2.Location = new Point(401, 407);
             label2.Name = "label2";
             label2.Size = new Size(123, 26);
             label2.TabIndex = 4;
@@ -134,7 +138,7 @@
             label3.AutoSize = true;
             label3.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label3.ForeColor = Color.FromArgb(0, 71, 160);
-            label3.Location = new Point(14, 473);
+            label3.Location = new Point(14, 474);
             label3.Name = "label3";
             label3.Size = new Size(146, 26);
             label3.TabIndex = 6;
@@ -143,7 +147,7 @@
             // 
             // BirthDate
             // 
-            BirthDate.Location = new Point(166, 467);
+            BirthDate.Location = new Point(166, 468);
             BirthDate.Name = "BirthDate";
             BirthDate.Size = new Size(236, 34);
             BirthDate.TabIndex = 7;
@@ -153,7 +157,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label4.ForeColor = Color.FromArgb(0, 71, 160);
-            label4.Location = new Point(427, 471);
+            label4.Location = new Point(427, 472);
             label4.Name = "label4";
             label4.Size = new Size(94, 26);
             label4.TabIndex = 8;
@@ -164,7 +168,7 @@
             radioButton_Male.AutoSize = true;
             radioButton_Male.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             radioButton_Male.ForeColor = Color.FromArgb(0, 71, 160);
-            radioButton_Male.Location = new Point(528, 467);
+            radioButton_Male.Location = new Point(528, 468);
             radioButton_Male.Name = "radioButton_Male";
             radioButton_Male.Size = new Size(78, 30);
             radioButton_Male.TabIndex = 9;
@@ -177,7 +181,7 @@
             radioButton_Female.AutoSize = true;
             radioButton_Female.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             radioButton_Female.ForeColor = Color.FromArgb(0, 71, 160);
-            radioButton_Female.Location = new Point(610, 467);
+            radioButton_Female.Location = new Point(610, 468);
             radioButton_Female.Name = "radioButton_Female";
             radioButton_Female.Size = new Size(103, 30);
             radioButton_Female.TabIndex = 10;
@@ -190,7 +194,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label5.ForeColor = Color.FromArgb(0, 71, 160);
-            label5.Location = new Point(59, 525);
+            label5.Location = new Point(59, 526);
             label5.Name = "label5";
             label5.Size = new Size(101, 26);
             label5.TabIndex = 11;
@@ -199,14 +203,15 @@
             // 
             // TextBox_Address
             // 
-            TextBox_Address.Location = new Point(166, 522);
+            TextBox_Address.Location = new Point(166, 523);
             TextBox_Address.Name = "TextBox_Address";
             TextBox_Address.Size = new Size(560, 34);
             TextBox_Address.TabIndex = 12;
             // 
             // PictureBox_Photo
             // 
-            PictureBox_Photo.Location = new Point(771, 406);
+            PictureBox_Photo.BackColor = Color.Gainsboro;
+            PictureBox_Photo.Location = new Point(760, 401);
             PictureBox_Photo.Name = "PictureBox_Photo";
             PictureBox_Photo.Size = new Size(143, 119);
             PictureBox_Photo.TabIndex = 13;
@@ -218,7 +223,7 @@
             button_Upload.FlatStyle = FlatStyle.Flat;
             button_Upload.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button_Upload.ForeColor = Color.FromArgb(0, 71, 160);
-            button_Upload.Location = new Point(771, 531);
+            button_Upload.Location = new Point(760, 526);
             button_Upload.Name = "button_Upload";
             button_Upload.Size = new Size(143, 44);
             button_Upload.TabIndex = 14;
@@ -228,7 +233,7 @@
             // 
             // TextBox_Phone
             // 
-            TextBox_Phone.Location = new Point(166, 564);
+            TextBox_Phone.Location = new Point(166, 565);
             TextBox_Phone.Name = "TextBox_Phone";
             TextBox_Phone.Size = new Size(212, 34);
             TextBox_Phone.TabIndex = 16;
@@ -239,7 +244,7 @@
             label6.AutoSize = true;
             label6.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label6.ForeColor = Color.FromArgb(0, 71, 160);
-            label6.Location = new Point(74, 567);
+            label6.Location = new Point(74, 568);
             label6.Name = "label6";
             label6.Size = new Size(82, 26);
             label6.TabIndex = 15;
@@ -251,7 +256,7 @@
             button_Clear.FlatStyle = FlatStyle.Flat;
             button_Clear.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button_Clear.ForeColor = Color.White;
-            button_Clear.Location = new Point(624, 644);
+            button_Clear.Location = new Point(613, 628);
             button_Clear.Name = "button_Clear";
             button_Clear.Size = new Size(143, 44);
             button_Clear.TabIndex = 17;
@@ -265,7 +270,7 @@
             button_Add.FlatStyle = FlatStyle.Flat;
             button_Add.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button_Add.ForeColor = Color.White;
-            button_Add.Location = new Point(771, 644);
+            button_Add.Location = new Point(760, 628);
             button_Add.Name = "button_Add";
             button_Add.Size = new Size(143, 44);
             button_Add.TabIndex = 18;
@@ -294,12 +299,21 @@
             label7.TabIndex = 0;
             label7.Text = "Registration";
             // 
+            // panel2
+            // 
+            panel2.BackColor = Color.FromArgb(0, 71, 160);
+            panel2.Location = new Point(0, 383);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(934, 8);
+            panel2.TabIndex = 20;
+            // 
             // Register
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(934, 693);
+            Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(button_Add);
             Controls.Add(button_Clear);
@@ -316,7 +330,7 @@
             Controls.Add(label3);
             Controls.Add(TextBox_LastName);
             Controls.Add(label2);
-            Controls.Add(guna2DataGridView1);
+            Controls.Add(DataGridView_Student);
             Controls.Add(TextBox_FirstName);
             Controls.Add(label1);
             Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -325,7 +339,8 @@
             Name = "Register";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Register";
-            ((System.ComponentModel.ISupportInitialize)guna2DataGridView1).EndInit();
+            Load += Register_Load;
+            ((System.ComponentModel.ISupportInitialize)DataGridView_Student).EndInit();
             ((System.ComponentModel.ISupportInitialize)PictureBox_Photo).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -336,7 +351,7 @@
         #endregion
         private Label label1;
         private TextBox TextBox_FirstName;
-        private Guna.UI2.WinForms.Guna2DataGridView guna2DataGridView1;
+        private Guna.UI2.WinForms.Guna2DataGridView DataGridView_Student;
         private TextBox TextBox_LastName;
         private Label label2;
         private Label label3;
@@ -354,5 +369,6 @@
         private Button button_Add;
         private Panel panel1;
         private Label label7;
+        private Panel panel2;
     }
 }

@@ -16,7 +16,10 @@ namespace Student_Management_System
         public Register()
         {
             InitializeComponent();
+            
         }
+
+        StudentClass student = new StudentClass();
 
         private void textBox4_TextChanged(object sender, EventArgs e)
         {
@@ -87,14 +90,10 @@ namespace Student_Management_System
 
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Student Registered!!!");
+                    showTable();
                     Con.Close();
                     Clear();
 
-
-                    // TODO 
-                    // Check using AI for,
-                    // 1. User ID is not starting at One
-                    // 2. To prevent entries from happening when age is not between 10 - 100 
 
                 }
                 catch (Exception ex)
@@ -121,10 +120,23 @@ namespace Student_Management_System
             OpenFileDialog opf = new OpenFileDialog();
             opf.Filter = "Select Photo(*.jpg;*.png;*.gif)|*.jpg;*.png;*.gif";
 
-            if(opf.ShowDialog() == DialogResult.OK)
+            if (opf.ShowDialog() == DialogResult.OK)
             {
                 PictureBox_Photo.Image = Image.FromFile(opf.FileName);
             }
+        }
+
+        private void Register_Load(object sender, EventArgs e)
+        {
+            showTable();
+        }
+
+        public void showTable()
+        {
+            DataGridView_Student.DataSource = student.GetStudentList();
+            DataGridViewImageColumn imageColumn = new DataGridViewImageColumn();
+            imageColumn = (DataGridViewImageColumn)DataGridView_Student.Columns[7];
+            imageColumn.ImageLayout = DataGridViewImageCellLayout.Stretch;
         }
     }
 }

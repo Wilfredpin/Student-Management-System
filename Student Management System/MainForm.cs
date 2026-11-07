@@ -53,6 +53,7 @@ namespace Student_Management_System
         #region StudentSubMenu
         private void button_Registration_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new Register());
             //..
             //..Your code
             //..
@@ -142,5 +143,36 @@ namespace Student_Management_System
         }
         #endregion
 
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        //To show register form in mainform
+        private Form activeForm = null;
+        private void OpenChildForm(Form childForm)
+        {
+            if (activeForm != null)
+            {
+                activeForm.Close();
+            }
+            activeForm = childForm;
+            childForm.TopLevel = false;
+            childForm.FormBorderStyle = FormBorderStyle.None;
+            childForm.Dock = DockStyle.Fill;
+            panel_Main.Controls.Add(childForm);
+            panel_Main.Tag = childForm;
+            childForm.BringToFront();
+            childForm.Show();
+        }
+
+        private void button_Dashboard_Click(object sender, EventArgs e)
+        {
+            if(activeForm !=null)
+            {
+                activeForm.Close();
+            }
+            panel_Main.Controls.Add(panel_Cover);
+        }
     }
 }

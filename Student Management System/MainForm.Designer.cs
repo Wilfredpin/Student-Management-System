@@ -30,7 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             panel_slide = new Panel();
-            button_Exit = new Button();
+            button_Dashboard = new Button();
             panel_ScoreSubMenu = new Panel();
             button_ScorePrint = new Button();
             button_ManageScore = new Button();
@@ -69,6 +69,7 @@
             label1 = new Label();
             panel1 = new Panel();
             label12 = new Label();
+            button1 = new Button();
             panel_slide.SuspendLayout();
             panel_ScoreSubMenu.SuspendLayout();
             panel_CourseSubMenu.SuspendLayout();
@@ -87,7 +88,8 @@
             // 
             panel_slide.AutoScroll = true;
             panel_slide.BackColor = Color.FromArgb(0, 71, 160);
-            panel_slide.Controls.Add(button_Exit);
+            panel_slide.Controls.Add(button1);
+            panel_slide.Controls.Add(button_Dashboard);
             panel_slide.Controls.Add(panel_ScoreSubMenu);
             panel_slide.Controls.Add(button_Score);
             panel_slide.Controls.Add(panel_CourseSubMenu);
@@ -99,24 +101,25 @@
             panel_slide.Location = new Point(0, 0);
             panel_slide.Margin = new Padding(4);
             panel_slide.Name = "panel_slide";
-            panel_slide.Size = new Size(220, 612);
+            panel_slide.Size = new Size(220, 693);
             panel_slide.TabIndex = 0;
             // 
-            // button_Exit
+            // button_Dashboard
             // 
-            button_Exit.Dock = DockStyle.Top;
-            button_Exit.FlatAppearance.BorderSize = 0;
-            button_Exit.FlatStyle = FlatStyle.Flat;
-            button_Exit.ForeColor = Color.White;
-            button_Exit.Location = new Point(0, 824);
-            button_Exit.Margin = new Padding(4);
-            button_Exit.Name = "button_Exit";
-            button_Exit.Padding = new Padding(10);
-            button_Exit.Size = new Size(199, 50);
-            button_Exit.TabIndex = 6;
-            button_Exit.Text = "Exit";
-            button_Exit.TextAlign = ContentAlignment.MiddleLeft;
-            button_Exit.UseVisualStyleBackColor = true;
+            button_Dashboard.Dock = DockStyle.Top;
+            button_Dashboard.FlatAppearance.BorderSize = 0;
+            button_Dashboard.FlatStyle = FlatStyle.Flat;
+            button_Dashboard.ForeColor = Color.White;
+            button_Dashboard.Location = new Point(0, 824);
+            button_Dashboard.Margin = new Padding(4);
+            button_Dashboard.Name = "button_Dashboard";
+            button_Dashboard.Padding = new Padding(10);
+            button_Dashboard.Size = new Size(199, 50);
+            button_Dashboard.TabIndex = 6;
+            button_Dashboard.Text = "Dashboard";
+            button_Dashboard.TextAlign = ContentAlignment.MiddleLeft;
+            button_Dashboard.UseVisualStyleBackColor = true;
+            button_Dashboard.Click += button_Dashboard_Click;
             // 
             // panel_ScoreSubMenu
             // 
@@ -405,7 +408,7 @@
             panel_Main.Dock = DockStyle.Fill;
             panel_Main.Location = new Point(220, 0);
             panel_Main.Name = "panel_Main";
-            panel_Main.Size = new Size(912, 612);
+            panel_Main.Size = new Size(912, 693);
             panel_Main.TabIndex = 1;
             // 
             // panel_Cover
@@ -417,14 +420,14 @@
             panel_Cover.Dock = DockStyle.Fill;
             panel_Cover.Location = new Point(0, 0);
             panel_Cover.Name = "panel_Cover";
-            panel_Cover.Size = new Size(912, 612);
+            panel_Cover.Size = new Size(912, 693);
             panel_Cover.TabIndex = 0;
             // 
             // pictureBox2
             // 
             pictureBox2.Anchor = AnchorStyles.None;
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(7, 159);
+            pictureBox2.Location = new Point(7, 199);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(893, 367);
             pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -442,7 +445,7 @@
             panel3.Controls.Add(label7);
             panel3.Controls.Add(label6);
             panel3.Dock = DockStyle.Bottom;
-            panel3.Location = new Point(0, 532);
+            panel3.Location = new Point(0, 613);
             panel3.Name = "panel3";
             panel3.Size = new Size(912, 80);
             panel3.TabIndex = 2;
@@ -607,19 +610,36 @@
             label12.TabIndex = 1;
             label12.Text = "Wdemy International School, Lagos";
             // 
-            // Form1
+            // button1
+            // 
+            button1.Dock = DockStyle.Top;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(0, 874);
+            button1.Margin = new Padding(4);
+            button1.Name = "button1";
+            button1.Padding = new Padding(10);
+            button1.Size = new Size(199, 50);
+            button1.TabIndex = 7;
+            button1.Text = "Student";
+            button1.TextAlign = ContentAlignment.MiddleLeft;
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1132, 612);
+            ClientSize = new Size(1132, 693);
             Controls.Add(panel_Main);
             Controls.Add(panel_slide);
             Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             MinimumSize = new Size(1150, 650);
-            Name = "Form1";
+            Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
+            Load += MainForm_Load;
             panel_slide.ResumeLayout(false);
             panel_ScoreSubMenu.ResumeLayout(false);
             panel_CourseSubMenu.ResumeLayout(false);
@@ -659,7 +679,7 @@
         private Button button_ManageSubject;
         private Button button_NewSubject;
         private Button button_Subject;
-        private Button button_Exit;
+        private Button button_Dashboard;
         private Label label2;
         private Label label4;
         private Panel panel_Main;
@@ -681,5 +701,6 @@
         private Label label6;
         private PictureBox pictureBox1;
         private Label label12;
+        private Button button1;
     }
 }
