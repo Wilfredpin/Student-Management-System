@@ -14,5 +14,20 @@ namespace Student_Management_System
         {
             InitializeComponent();
         }
+
+        private void Clear_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button_Update_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button_Delete_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

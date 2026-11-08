@@ -190,6 +190,7 @@
             button_Clear.TabIndex = 51;
             button_Clear.Text = "Clear";
             button_Clear.UseVisualStyleBackColor = false;
+            button_Clear.Click += button_Clear_Click_1;
             // 
             // label1
             // 

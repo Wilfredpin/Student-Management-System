@@ -16,7 +16,7 @@ namespace Student_Management_System
         public Register()
         {
             InitializeComponent();
-            
+
         }
 
         StudentClass student = new StudentClass();
@@ -137,6 +137,11 @@ namespace Student_Management_System
             DataGridViewImageColumn imageColumn = new DataGridViewImageColumn();
             imageColumn = (DataGridViewImageColumn)DataGridView_Student.Columns[7];
             imageColumn.ImageLayout = DataGridViewImageCellLayout.Zoom;
+        }
+
+        private void button_Clear_Click_1(object sender, EventArgs e)
+        {
+            Clear();
         }
     }
 }
