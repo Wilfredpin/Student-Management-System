@@ -7,6 +7,7 @@ namespace Student_Management_System
         {
             InitializeComponent();
             CustomizeDesign();
+            StudentCount();
 
         }
 
@@ -146,6 +147,12 @@ namespace Student_Management_System
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+         
+        }
+
+        // create a function to display student count
+        private void StudentCount()
+        {
             // Display the values
             label_TotalStudent.Text = "Total Students : " + student.TotalStudent();
             label_MaleStudent.Text = "Male : " + student.MaleStudent();
@@ -177,6 +184,7 @@ namespace Student_Management_System
                 activeForm.Close();
             }
             panel_Main.Controls.Add(panel_Cover);
+            StudentCount();
         }
     }
 }
