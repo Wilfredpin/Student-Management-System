@@ -45,5 +45,15 @@ namespace Student_Management_System
         {
             return ExeCount("SELECT COUNT (*) FROM StudentTbl WHERE Gender = 'Female'");
         }
+
+        //create a function search for student (first name, last name, address)
+        public DataTable SearchStudent(string searchdata)
+        {
+            SqlCommand cmd = new SqlCommand("SELECT * FROM StudentTbl WHERE CONCAT(StudentFirstName, StudentLastName, Address) LIKE '%"++"%'", Con);
+            SqlDataAdapter sda = new SqlDataAdapter (cmd);
+            DataTable dt = new DataTable();
+            sda.Fill(dt);
+            return dt;
+        }
     }
 }
