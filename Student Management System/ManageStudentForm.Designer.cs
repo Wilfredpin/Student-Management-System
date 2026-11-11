@@ -398,7 +398,7 @@
             // Button_Search
             // 
             Button_Search.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            Button_Search.BackColor = Color.FromArgb(0, 71, 160);
+            Button_Search.BackColor = Color.Goldenrod;
             Button_Search.FlatStyle = FlatStyle.Flat;
             Button_Search.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Button_Search.ForeColor = Color.White;

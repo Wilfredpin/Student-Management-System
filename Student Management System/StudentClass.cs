@@ -55,5 +55,20 @@ namespace Student_Management_System
             sda.Fill(dt);
             return dt;
         }
+
+        // create a method for any command in StudentTbl
+        public DataTable GetList(SqlCommand cmd)
+        {
+            Con.Open();
+            cmd.Connection = Con;
+
+            SqlDataAdapter sda = new SqlDataAdapter(cmd);
+            DataTable dt = new DataTable();
+            sda.Fill(dt);
+
+            Con.Close();
+
+            return dt;
+        }
     }
 }
