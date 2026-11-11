@@ -57,7 +57,7 @@
             TextBox_FirstName = new TextBox();
             label1 = new Label();
             Button_Search = new Button();
-            textBox1 = new TextBox();
+            TextBox_Search = new TextBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridView_Student).BeginInit();
             panel3.SuspendLayout();
@@ -75,7 +75,7 @@
             // 
             // panel1
             // 
-            panel1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.FromArgb(0, 71, 160);
             panel1.Controls.Add(label7);
             panel1.Location = new Point(0, 0);
@@ -85,7 +85,7 @@
             // 
             // label7
             // 
-            label7.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            label7.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label7.AutoSize = true;
             label7.Font = new Font("DM Sans 14pt SemiBold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.White;
@@ -198,6 +198,7 @@
             Clear.TabIndex = 59;
             Clear.Text = "Clear";
             Clear.UseVisualStyleBackColor = false;
+            Clear.Click += Clear_Click_1;
             // 
             // button_Delete
             // 
@@ -226,6 +227,7 @@
             button_Update.TabIndex = 57;
             button_Update.Text = "Update";
             button_Update.UseVisualStyleBackColor = false;
+            button_Update.Click += button_Update_Click_1;
             // 
             // TextBox_Phone
             // 
@@ -395,7 +397,7 @@
             // 
             // Button_Search
             // 
-            Button_Search.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            Button_Search.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             Button_Search.BackColor = Color.FromArgb(0, 71, 160);
             Button_Search.FlatStyle = FlatStyle.Flat;
             Button_Search.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -408,20 +410,20 @@
             Button_Search.UseVisualStyleBackColor = false;
             Button_Search.Click += Button_Search_Click;
             // 
-            // textBox1
+            // TextBox_Search
             // 
-            textBox1.Anchor = AnchorStyles.None;
-            textBox1.Location = new Point(573, 96);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(198, 34);
-            textBox1.TabIndex = 60;
+            TextBox_Search.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            TextBox_Search.Location = new Point(573, 96);
+            TextBox_Search.Name = "TextBox_Search";
+            TextBox_Search.Size = new Size(198, 34);
+            TextBox_Search.TabIndex = 60;
             // 
             // ManageStudentForm
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(934, 693);
-            Controls.Add(textBox1);
+            Controls.Add(TextBox_Search);
             Controls.Add(Button_Search);
             Controls.Add(panel3);
             Controls.Add(panel2);
@@ -468,7 +470,7 @@
         private TextBox TextBox_FirstName;
         private Label label1;
         private Button Button_Search;
-        private TextBox textBox1;
+        private TextBox TextBox_Search;
         private TextBox TextBox_Id;
         private Label label8;
     }

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Text;
 using System.Windows.Forms;
-using System.IO;
 
 namespace Student_Management_System
 {
@@ -17,27 +18,9 @@ namespace Student_Management_System
             InitializeComponent();
         }
 
-        private void Clear_Click(object sender, EventArgs e)
-        {
-            TextBox_FirstName.Text = "";
-            TextBox_LastName.Text = "";
-            TextBox_Address.Text = "";
-            TextBox_Phone.Text = "";
-            radioButton_Male.Checked = false;
-            radioButton_Female.Checked = false;
-            PictureBox_Photo.Image = null;
-        }
+        SqlConnection Con = new SqlConnection("Data Source=.\\THELASTSQL;Initial Catalog=Student_Records;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
 
-        private void button_Update_Click(object sender, EventArgs e)
-        {
-            OpenFileDialog opf = new OpenFileDialog();
-            opf.Filter = "Select Photo(*.jpg;*.png;*.gif)|*.jpg;*.png;*.gif";
 
-            if (opf.ShowDialog() == DialogResult.OK)
-            {
-                PictureBox_Photo.Image = Image.FromFile(opf.FileName);
-            }
-        }
 
         private void button_Delete_Click(object sender, EventArgs e)
         {
@@ -64,12 +47,12 @@ namespace Student_Management_System
             TextBox_LastName.Text = DataGridView_Student.CurrentRow.Cells[2].Value.ToString();
 
             BirthDate.Value = (DateTime)DataGridView_Student.CurrentRow.Cells[3].Value;
-            if (DataGridView_Student.CurrentRow.Cells[4].Value.ToString() == "Male")
+            if (DataGridView_Student.CurrentRow.Cells[5].Value.ToString() == "Male")
             {
                 radioButton_Male.Checked = true;
             }
 
-            TextBox_Phone.Text = DataGridView_Student.CurrentRow.Cells[5].Value.ToString();
+            TextBox_Phone.Text = DataGridView_Student.CurrentRow.Cells[4].Value.ToString();
             TextBox_Address.Text = DataGridView_Student.CurrentRow.Cells[6].Value.ToString();
             byte[] img = (byte[])DataGridView_Student.CurrentRow.Cells[7].Value;
             MemoryStream ms = new MemoryStream(img);
@@ -78,7 +61,93 @@ namespace Student_Management_System
 
         private void Button_Search_Click(object sender, EventArgs e)
         {
+            DataGridView_Student.DataSource = student.SearchStudent(TextBox_Search.Text);
+            DataGridViewImageColumn imageColumn = new DataGridViewImageColumn();
+            imageColumn = (DataGridViewImageColumn)DataGridView_Student.Columns[7];
+            imageColumn.ImageLayout = DataGridViewImageCellLayout.Zoom;
+        }
 
+        private void Clear_Click_1(object sender, EventArgs e)
+        {
+            TextBox_FirstName.Text = "";
+            TextBox_LastName.Text = "";
+            TextBox_Address.Text = "";
+            TextBox_Phone.Text = "";
+            radioButton_Male.Checked = false;
+            radioButton_Female.Checked = false;
+            PictureBox_Photo.Image = null;
+            TextBox_Id.Text = "";
+        }
+
+        private void button_Update_Click_1(object sender, EventArgs e)
+        {
+            if (!radioButton_Male.Checked && !radioButton_Female.Checked)
+            {
+                MessageBox.Show("Please select a gender");
+                return;
+            }
+
+            if (TextBox_FirstName.Text == "" || TextBox_LastName.Text == "" || TextBox_Address.Text == "" || TextBox_Phone.Text == "" || PictureBox_Photo.Image == null || TextBox_Id.Text == "" )
+            {
+                MessageBox.Show("Missing Information");
+            }
+            else
+            {
+                try
+                {
+                    Con.Open();
+                    SqlCommand cmd = new SqlCommand("UPDATE StudentTbl SET StudentFirstName = @FN, StudentLastName = @LN, BirthDate = @BD, Phone = @PH, Gender = @GN, Address = @ADR, Photo = @PHT WHERE Id = @ID", Con);
+                    byte[] photoBytes;
+
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        PictureBox_Photo.Image.Save(ms, PictureBox_Photo.Image.RawFormat);
+                        photoBytes = ms.ToArray();
+                    }
+                    cmd.Parameters.AddWithValue("@ID", TextBox_Id.Text);
+                    cmd.Parameters.AddWithValue("@FN", TextBox_FirstName.Text);
+                    cmd.Parameters.AddWithValue("@LN", TextBox_LastName.Text);
+                    cmd.Parameters.AddWithValue("@BD", BirthDate.Value.Date);
+                    cmd.Parameters.AddWithValue("@PH", TextBox_Phone.Text);
+                    cmd.Parameters.AddWithValue("@GN", radioButton_Male.Checked ? "Male" : "Female");
+                    cmd.Parameters.AddWithValue("@ADR", TextBox_Address.Text);
+                    cmd.Parameters.Add("@PHT", SqlDbType.VarBinary, -1).Value = photoBytes;
+
+                    int born_year = BirthDate.Value.Year;
+                    int this_year = DateTime.Now.Year;
+
+                    int studentAge = this_year - born_year;
+
+                    if (studentAge < 10 || studentAge > 100)
+                    {
+                        MessageBox.Show("The student age must be between 10 and 100",
+                            "Invalid Birthdate",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+
+                        return;
+                    }
+
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Student Info Updated!!!");
+                    ShowTable();
+                    Con.Close();
+                    
+
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+                finally
+                {
+                    if (Con.State == System.Data.ConnectionState.Open)
+                    {
+                        Con.Close();
+                    }
+                }
+            }
         }
     }
 }
