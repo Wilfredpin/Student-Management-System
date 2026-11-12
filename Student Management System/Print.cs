@@ -7,13 +7,14 @@ using System.Management;
 using System.Text;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
-using DVGPrinterHelper;
+using DGVPrinterHelper;
 
 namespace Student_Management_System
 {
     public partial class Print : Form
     {
         StudentClass student = new StudentClass();
+        DGVPrinter printer = new DGVPrinter(); 
         public Print()
         {
             InitializeComponent();
@@ -58,6 +59,17 @@ namespace Student_Management_System
         private void Button_Print_Click(object sender, EventArgs e)
         {
             // We need DVGprinter helper for print pdf 
+            printer.Title = "Wdemy Students List";
+            printer.SubTitle = string.Format("Date: [0]", DateTime.Now.Date);
+            printer.SubTitleFormatFlags = StringFormatFlags.LineLimit | StringFormatFlags.NoClip;
+            printer.PageNumbers = true;
+            printer.PageNumberInHeader = false;
+            printer.PorportionalColumns = true;
+            printer.HeaderCellAlignment = StringAlignment.Near;
+            printer.Footer = "Designed By Wilfred";
+            printer.FooterSpacing = 15;
+            printer.printDocument.DefaultPageSettings.Landscape = true;
+            printer.PrintDataGridView(DataGridView_Student);
         }
     }
 }

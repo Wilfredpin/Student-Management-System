@@ -180,7 +180,7 @@
             // button_Clear
             // 
             button_Clear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button_Clear.BackColor = Color.Maroon;
+            button_Clear.BackColor = Color.Goldenrod;
             button_Clear.FlatStyle = FlatStyle.Flat;
             button_Clear.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button_Clear.ForeColor = Color.White;
