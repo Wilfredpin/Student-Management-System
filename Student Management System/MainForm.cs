@@ -86,6 +86,8 @@ namespace Student_Management_System
             //..
             HideSubMenu();
         }
+
+
         #endregion
         private void button_Course_Click(object sender, EventArgs e)
         {
@@ -94,6 +96,7 @@ namespace Student_Management_System
         #region CourseSubMenu
         private void button_NewCourse_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new CourseForm());
             //..
             //..Your code
             //..
