@@ -1,12 +1,4 @@
 ﻿using Microsoft.Data.SqlClient;
-using Microsoft.VisualBasic.Devices;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 
 namespace Student_Management_System
 {
@@ -39,6 +31,8 @@ namespace Student_Management_System
             TextBox_Description.Text = DataGridView_Course.CurrentRow.Cells[3].Value.ToString();
         }
 
+        
+
         private void Button_Clear_Click(object sender, EventArgs e)
         {
             TextBox_SubjectName.Text = "";
@@ -49,7 +43,7 @@ namespace Student_Management_System
 
         private void button_Update_Click(object sender, EventArgs e)
         {
-            if (TextBox_SubjectName.Text == "" || TextBox_Id.Text == "" || TextBox_Hour.Text == "" || TextBox_Description.Text == "")
+            if (TextBox_SubjectName.Text == "" || TextBox_Id.Text.Equals("") || TextBox_Hour.Text == "" || TextBox_Description.Text == "")
             {
                 MessageBox.Show("Missing Information");
             }
@@ -66,7 +60,7 @@ namespace Student_Management_System
                     cmd.Parameters.AddWithValue("@BD", TextBox_Description.Text);
 
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Student Info Updated!!!");
+                    MessageBox.Show("Subject Updated Successfully!!!");
                     ShowTable();
                     Con.Close();
 
@@ -89,5 +83,56 @@ namespace Student_Management_System
         {
 
         }
+
+        private void button_Delete_Click(object sender, EventArgs e)
+        {
+            if (TextBox_Id.Text.Equals(""))
+            {
+                MessageBox.Show("Need Course Id", "Field Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                try
+                {
+                    Con.Open();
+                    SqlCommand cmd = new SqlCommand("DELETE FROM CourseTbl WHERE CourseId = @CI", Con);
+
+                    cmd.Parameters.AddWithValue("@CI", TextBox_Id.Text);
+
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Subject Deleted Successfully!!!");
+                    ShowTable();
+                    Con.Close();
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+                finally
+                {
+                    if (Con.State == System.Data.ConnectionState.Open)
+                    {
+                        Con.Close();
+                    }
+                }
+            }
+        }
+
+        private void DataGridView_Course_Click_1(object sender, EventArgs e)
+        {
+            TextBox_Id.Text = DataGridView_Course.CurrentRow.Cells[0].Value.ToString();
+            TextBox_SubjectName.Text = DataGridView_Course.CurrentRow.Cells[1].Value.ToString();
+            TextBox_Hour.Text = DataGridView_Course.CurrentRow.Cells[2].Value.ToString();
+            TextBox_Description.Text = DataGridView_Course.CurrentRow.Cells[3].Value.ToString();
+        }
+
+        private void Button_Search_Click(object sender, EventArgs e)
+        {
+            //SELECT * FROM CourseTbl WHERE CONCAT (CourseName) LIKE "%python%"
+            DataGridView_Course.DataSource = course.GetCourse(new SqlCommand("SELECT * FROM CourseTbl WHERE CONCAT (CourseName) LIKE '%"+TextBox_Search.Text+"%'"));
+            
+        }
     }
 }
+

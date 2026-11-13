@@ -70,5 +70,29 @@ namespace Student_Management_System
 
             return dt;
         }
+
+
+        // Create a method to delete a course
+        public bool DeleteCourse(int id)
+        {
+            SqlCommand cmd = new SqlCommand(
+                "DELETE FROM CourseTbl WHERE CourseId = @CI", Con);
+
+            cmd.Parameters.Add("@CI", SqlDbType.Int).Value = id;
+
+            Con.Open();
+
+            if (cmd.ExecuteNonQuery() == 1)
+            {
+                Con.Close();
+                return true;
+            }
+            else
+            {
+                Con.Close();
+                return false;
+            }
+        }
+
     }
 }

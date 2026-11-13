@@ -213,6 +213,7 @@
             button_Delete.TabIndex = 58;
             button_Delete.Text = "Delete";
             button_Delete.UseVisualStyleBackColor = false;
+            button_Delete.Click += button_Delete_Click_1;
             // 
             // button_Update
             // 

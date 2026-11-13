@@ -20,13 +20,6 @@ namespace Student_Management_System
 
         SqlConnection Con = new SqlConnection("Data Source=.\\THELASTSQL;Initial Catalog=Student_Records;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
 
-
-
-        private void button_Delete_Click(object sender, EventArgs e)
-        {
-
-        }
-
         public void ShowTable()
         {
             DataGridView_Student.DataSource = student.GetStudentList();
@@ -87,7 +80,7 @@ namespace Student_Management_System
                 return;
             }
 
-            if (TextBox_FirstName.Text == "" || TextBox_LastName.Text == "" || TextBox_Address.Text == "" || TextBox_Phone.Text == "" || PictureBox_Photo.Image == null || TextBox_Id.Text == "" )
+            if (TextBox_FirstName.Text == "" || TextBox_LastName.Text == "" || TextBox_Address.Text == "" || TextBox_Phone.Text == "" || PictureBox_Photo.Image == null || TextBox_Id.Text == "")
             {
                 MessageBox.Show("Missing Information");
             }
@@ -132,8 +125,43 @@ namespace Student_Management_System
                     MessageBox.Show("Student Info Updated!!!");
                     ShowTable();
                     Con.Close();
-                    
 
+
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+                finally
+                {
+                    if (Con.State == System.Data.ConnectionState.Open)
+                    {
+                        Con.Close();
+                    }
+                }
+            }
+        }
+
+        private void button_Delete_Click_1(object sender, EventArgs e)
+        {
+            if (TextBox_Id.Text.Equals(""))
+            {
+                MessageBox.Show("Need Student Id", "Field Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                try
+                {
+                    Con.Open();
+                    SqlCommand cmd = new SqlCommand("DELETE FROM StudentTbl WHERE Id = @ID", Con);
+
+                    cmd.Parameters.AddWithValue("@ID", TextBox_Id.Text);
+
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Subject Deleted Successfully!!!");
+                    ShowTable();
+                    Con.Close();
 
                 }
                 catch (Exception ex)

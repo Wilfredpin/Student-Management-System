@@ -47,6 +47,8 @@
             TextBox_Hour = new TextBox();
             TextBox_Description = new TextBox();
             label5 = new Label();
+            TextBox_Search = new TextBox();
+            Button_Search = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridView_Course).BeginInit();
             panel3.SuspendLayout();
@@ -109,12 +111,12 @@
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
             DataGridView_Course.DefaultCellStyle = dataGridViewCellStyle3;
             DataGridView_Course.GridColor = Color.FromArgb(231, 229, 255);
-            DataGridView_Course.Location = new Point(12, 103);
+            DataGridView_Course.Location = new Point(12, 153);
             DataGridView_Course.Name = "DataGridView_Course";
             DataGridView_Course.RowHeadersVisible = false;
             DataGridView_Course.RowHeadersWidth = 51;
             DataGridView_Course.RowTemplate.Height = 80;
-            DataGridView_Course.Size = new Size(902, 284);
+            DataGridView_Course.Size = new Size(902, 234);
             DataGridView_Course.TabIndex = 24;
             DataGridView_Course.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             DataGridView_Course.ThemeStyle.BackColor = Color.Gainsboro;
@@ -123,6 +125,7 @@
             DataGridView_Course.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             DataGridView_Course.ThemeStyle.RowsStyle.Height = 80;
             DataGridView_Course.CellContentClick += DataGridView_Course_CellContentClick;
+            DataGridView_Course.Click += DataGridView_Course_Click_1;
             // 
             // panel3
             // 
@@ -191,6 +194,7 @@
             button_Delete.TabIndex = 94;
             button_Delete.Text = "Delete";
             button_Delete.UseVisualStyleBackColor = false;
+            button_Delete.Click += button_Delete_Click;
             // 
             // TextBox_SubjectName
             // 
@@ -268,11 +272,36 @@
             label5.Text = "Description :";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // TextBox_Search
+            // 
+            TextBox_Search.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            TextBox_Search.Location = new Point(554, 107);
+            TextBox_Search.Name = "TextBox_Search";
+            TextBox_Search.Size = new Size(198, 34);
+            TextBox_Search.TabIndex = 61;
+            // 
+            // Button_Search
+            // 
+            Button_Search.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Button_Search.BackColor = Color.Goldenrod;
+            Button_Search.FlatStyle = FlatStyle.Flat;
+            Button_Search.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Button_Search.ForeColor = Color.White;
+            Button_Search.Location = new Point(770, 103);
+            Button_Search.Name = "Button_Search";
+            Button_Search.Size = new Size(143, 44);
+            Button_Search.TabIndex = 62;
+            Button_Search.Text = "Search";
+            Button_Search.UseVisualStyleBackColor = false;
+            Button_Search.Click += Button_Search_Click;
+            // 
             // ManageCourseForm
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(934, 693);
+            Controls.Add(TextBox_Search);
+            Controls.Add(Button_Search);
             Controls.Add(panel3);
             Controls.Add(panel1);
             Controls.Add(panel2);
@@ -288,6 +317,7 @@
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -308,5 +338,7 @@
         private TextBox TextBox_Id;
         private Label label3;
         private Button Button_Clear;
+        private TextBox TextBox_Search;
+        private Button Button_Search;
     }
 }
