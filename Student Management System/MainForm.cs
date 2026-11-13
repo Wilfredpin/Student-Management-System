@@ -105,6 +105,7 @@ namespace Student_Management_System
 
         private void button_ManageCourse_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new ManageCourseForm());
             //..
             //..Your code
             //..

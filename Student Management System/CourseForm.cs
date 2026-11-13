@@ -13,6 +13,7 @@ namespace Student_Management_System
     {
         SqlConnection Con = new SqlConnection("Data Source=.\\THELASTSQL;Initial Catalog=Student_Records;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
         StudentClass student = new StudentClass();
+        CourseClass course = new CourseClass();
 
         public CourseForm()
         {
@@ -24,14 +25,6 @@ namespace Student_Management_System
             TextBox_SubjectName.Text = "";
             TextBox_Hour.Text = "";
             TextBox_Description.Text = "";
-        }
-
-        private void ShowTable()
-        {
-            DataGridView_Student.DataSource = student.GetStudentList();
-            DataGridViewImageColumn imageColumn = new DataGridViewImageColumn();
-            imageColumn = (DataGridViewImageColumn)DataGridView_Student.Columns[7];
-            imageColumn.ImageLayout = DataGridViewImageCellLayout.Zoom;
         }
 
         private void button_Add_Click(object sender, EventArgs e)
@@ -78,6 +71,17 @@ namespace Student_Management_System
         private void button_Clear_Click(object sender, EventArgs e)
         {
             Clear();
+        }
+
+        private void CourseForm_Load(object sender, EventArgs e)
+        {
+            ShowTable();
+        }
+
+        private void ShowTable()
+        {
+            //to show course list on datagridview
+            DataGridView_Course.DataSource = course.GetCourse(new SqlCommand("SELECT * FROM CourseTbl"));
         }
     }
 }

@@ -34,7 +34,7 @@
             panel1 = new Panel();
             label7 = new Label();
             panel2 = new Panel();
-            DataGridView_Student = new Guna.UI2.WinForms.Guna2DataGridView();
+            DataGridView_Course = new Guna.UI2.WinForms.Guna2DataGridView();
             panel3 = new Panel();
             button_Add = new Button();
             TextBox_SubjectName = new TextBox();
@@ -45,7 +45,7 @@
             TextBox_Description = new TextBox();
             label5 = new Label();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridView_Student).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DataGridView_Course).BeginInit();
             panel3.SuspendLayout();
             SuspendLayout();
             // 
@@ -79,14 +79,14 @@
             panel2.Size = new Size(934, 8);
             panel2.TabIndex = 23;
             // 
-            // DataGridView_Student
+            // DataGridView_Course
             // 
-            DataGridView_Student.AllowUserToAddRows = false;
-            DataGridView_Student.AllowUserToDeleteRows = false;
+            DataGridView_Course.AllowUserToAddRows = false;
+            DataGridView_Course.AllowUserToDeleteRows = false;
             dataGridViewCellStyle1.BackColor = Color.White;
-            DataGridView_Student.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            DataGridView_Student.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            DataGridView_Student.BackgroundColor = Color.Gainsboro;
+            DataGridView_Course.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            DataGridView_Course.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            DataGridView_Course.BackgroundColor = Color.Gainsboro;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
             dataGridViewCellStyle2.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -94,9 +94,9 @@
             dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            DataGridView_Student.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            DataGridView_Student.ColumnHeadersHeight = 24;
-            DataGridView_Student.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+            DataGridView_Course.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            DataGridView_Course.ColumnHeadersHeight = 24;
+            DataGridView_Course.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -104,24 +104,26 @@
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            DataGridView_Student.DefaultCellStyle = dataGridViewCellStyle3;
-            DataGridView_Student.GridColor = Color.FromArgb(231, 229, 255);
-            DataGridView_Student.Location = new Point(12, 103);
-            DataGridView_Student.Name = "DataGridView_Student";
-            DataGridView_Student.RowHeadersVisible = false;
-            DataGridView_Student.RowHeadersWidth = 51;
-            DataGridView_Student.RowTemplate.Height = 80;
-            DataGridView_Student.Size = new Size(902, 284);
-            DataGridView_Student.TabIndex = 21;
-            DataGridView_Student.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            DataGridView_Student.ThemeStyle.BackColor = Color.Gainsboro;
-            DataGridView_Student.ThemeStyle.HeaderStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            DataGridView_Student.ThemeStyle.HeaderStyle.Height = 24;
-            DataGridView_Student.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            DataGridView_Student.ThemeStyle.RowsStyle.Height = 80;
+            DataGridView_Course.DefaultCellStyle = dataGridViewCellStyle3;
+            DataGridView_Course.GridColor = Color.FromArgb(231, 229, 255);
+            DataGridView_Course.Location = new Point(12, 103);
+            DataGridView_Course.Name = "DataGridView_Course";
+            DataGridView_Course.RowHeadersVisible = false;
+            DataGridView_Course.RowHeadersWidth = 51;
+            DataGridView_Course.RowTemplate.Height = 80;
+            DataGridView_Course.Size = new Size(902, 284);
+            DataGridView_Course.TabIndex = 21;
+            DataGridView_Course.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
+            DataGridView_Course.ThemeStyle.BackColor = Color.Gainsboro;
+            DataGridView_Course.ThemeStyle.HeaderStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            DataGridView_Course.ThemeStyle.HeaderStyle.Height = 24;
+            DataGridView_Course.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            DataGridView_Course.ThemeStyle.RowsStyle.Height = 80;
             // 
             // panel3
             // 
+            panel3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panel3.BackColor = Color.FromArgb(224, 224, 224);
             panel3.Controls.Add(button_Add);
             panel3.Controls.Add(TextBox_SubjectName);
             panel3.Controls.Add(button_Clear);
@@ -130,7 +132,6 @@
             panel3.Controls.Add(TextBox_Hour);
             panel3.Controls.Add(TextBox_Description);
             panel3.Controls.Add(label5);
-            panel3.Dock = DockStyle.Bottom;
             panel3.Location = new Point(0, 401);
             panel3.Name = "panel3";
             panel3.Size = new Size(934, 292);
@@ -153,7 +154,7 @@
             // 
             // TextBox_SubjectName
             // 
-            TextBox_SubjectName.Anchor = AnchorStyles.None;
+            TextBox_SubjectName.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             TextBox_SubjectName.Location = new Point(21, 46);
             TextBox_SubjectName.Name = "TextBox_SubjectName";
             TextBox_SubjectName.Size = new Size(198, 34);
@@ -176,7 +177,7 @@
             // 
             // label1
             // 
-            label1.Anchor = AnchorStyles.None;
+            label1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label1.AutoSize = true;
             label1.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label1.ForeColor = Color.FromArgb(0, 71, 160);
@@ -188,7 +189,7 @@
             // 
             // label2
             // 
-            label2.Anchor = AnchorStyles.None;
+            label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label2.AutoSize = true;
             label2.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label2.ForeColor = Color.FromArgb(0, 71, 160);
@@ -200,7 +201,7 @@
             // 
             // TextBox_Hour
             // 
-            TextBox_Hour.Anchor = AnchorStyles.None;
+            TextBox_Hour.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             TextBox_Hour.Location = new Point(21, 122);
             TextBox_Hour.Name = "TextBox_Hour";
             TextBox_Hour.Size = new Size(198, 34);
@@ -208,7 +209,7 @@
             // 
             // TextBox_Description
             // 
-            TextBox_Description.Anchor = AnchorStyles.None;
+            TextBox_Description.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             TextBox_Description.Location = new Point(21, 200);
             TextBox_Description.Name = "TextBox_Description";
             TextBox_Description.Size = new Size(353, 34);
@@ -216,7 +217,7 @@
             // 
             // label5
             // 
-            label5.Anchor = AnchorStyles.None;
+            label5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label5.AutoSize = true;
             label5.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
             label5.ForeColor = Color.FromArgb(0, 71, 160);
@@ -235,14 +236,15 @@
             Controls.Add(panel3);
             Controls.Add(panel1);
             Controls.Add(panel2);
-            Controls.Add(DataGridView_Student);
+            Controls.Add(DataGridView_Course);
             Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
             Name = "CourseForm";
             Text = "CourseForm1";
+            Load += CourseForm_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)DataGridView_Student).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DataGridView_Course).EndInit();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             ResumeLayout(false);
@@ -253,7 +255,7 @@
         private Panel panel1;
         private Label label7;
         private Panel panel2;
-        private Guna.UI2.WinForms.Guna2DataGridView DataGridView_Student;
+        private Guna.UI2.WinForms.Guna2DataGridView DataGridView_Course;
         private Panel panel3;
         private Button button_Add;
         private TextBox TextBox_SubjectName;
