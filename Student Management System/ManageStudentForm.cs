@@ -22,7 +22,7 @@ namespace Student_Management_System
 
         public void ShowTable()
         {
-            DataGridView_Student.DataSource = student.GetStudentList();
+            DataGridView_Student.DataSource = student.GetStudentList(new SqlCommand("SELECT * FROM StudentTbl"));
             DataGridViewImageColumn imageColumn = new DataGridViewImageColumn();
             imageColumn = (DataGridViewImageColumn)DataGridView_Student.Columns[7];
             imageColumn.ImageLayout = DataGridViewImageCellLayout.Zoom;

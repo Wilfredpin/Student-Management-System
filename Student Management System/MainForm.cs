@@ -128,6 +128,7 @@ namespace Student_Management_System
         #region ScoreSubMenu
         private void button_NewScore_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new ScoreForm());
             //..
             //..Your code
             //..

@@ -9,12 +9,16 @@ namespace Student_Management_System
     internal class StudentClass
     {
         SqlConnection Con = new SqlConnection("Data Source=.\\THELASTSQL;Initial Catalog=Student_Records;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
-        public DataTable GetStudentList()
+        public DataTable GetStudentList(SqlCommand cmd)
         {
-            SqlCommand cmd = new SqlCommand("SELECT * FROM StudentTbl", Con);
+            Con.Open();
+            cmd.Connection = Con;
+
             SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt= new DataTable();
             sda.Fill(dt);
+
+            Con.Close();
             return dt;
         }
 

@@ -157,7 +157,7 @@
             TextBox_SubjectName.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             TextBox_SubjectName.Location = new Point(21, 46);
             TextBox_SubjectName.Name = "TextBox_SubjectName";
-            TextBox_SubjectName.Size = new Size(198, 34);
+            TextBox_SubjectName.Size = new Size(353, 34);
             TextBox_SubjectName.TabIndex = 71;
             // 
             // button_Clear
