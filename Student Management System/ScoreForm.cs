@@ -13,10 +13,14 @@ namespace Student_Management_System
     {
         CourseClass course = new CourseClass();
         StudentClass student = new StudentClass();
+        ScoreClass score = new ScoreClass();
         public ScoreForm()
         {
             InitializeComponent();
         }
+
+        SqlConnection Con = new SqlConnection("Data Source=.\\THELASTSQL;Initial Catalog=Student_Records;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
+
 
         private void ScoreForm_Load(object sender, EventArgs e)
         {
@@ -27,6 +31,65 @@ namespace Student_Management_System
 
             // To Display the student list on Datagridview
             DataGridView_Student.DataSource = student.GetList(new SqlCommand("SELECT Id, StudentFirstName, StudentLastName FROM StudentTbl"));
+        }
+
+        private void ShowTable()
+        {
+
+        }
+
+        private void Clear()
+        {
+            TextBox_StudentId.Text = "";
+            TextBox_Score.Text = "";
+            TextBox_Description.Text = "";
+            ComboBox_SelectCourse.SelectedIndex = -1;
+        }
+
+        private void button_Add_Click(object sender, EventArgs e)
+        {
+            if (TextBox_StudentId.Text == "" || TextBox_Score.Text == "" || TextBox_Description.Text == "" || ComboBox_SelectCourse.SelectedIndex == -1)
+            {
+                MessageBox.Show("Missing Information");
+            }
+            else
+            {
+                try
+                {
+                    Con.Open();
+                    SqlCommand cmd = new SqlCommand("Insert into ScoreTbl(StudentId, CourseName, Score, Description)values(@SID, @CoN, @SC, @DESC)", Con);
+
+                    cmd.Parameters.AddWithValue("@SID", TextBox_StudentId.Text);
+                    cmd.Parameters.AddWithValue("@SC", TextBox_Score.Text);
+                    cmd.Parameters.AddWithValue("@DESC", TextBox_Description.Text);
+                    cmd.Parameters.AddWithValue("@CoN", ComboBox_SelectCourse.SelectedItem.ToString());
+
+
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Score Added!!!");
+                    ShowTable();
+                    Con.Close();
+                    Clear();
+
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+                finally
+                {
+                    if (Con.State == System.Data.ConnectionState.Open)
+                    {
+                        Con.Close();
+                    }
+                }
+            }
+        }
+
+        private void button_Clear_Click(object sender, EventArgs e)
+        {
+            Clear();
         }
     }
 }

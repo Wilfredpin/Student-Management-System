@@ -74,7 +74,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("DM Sans 14pt SemiBold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.White;
-            label4.Location = new Point(164, 29);
+            label4.Location = new Point(12, 40);
             label4.Name = "label4";
             label4.Size = new Size(182, 37);
             label4.TabIndex = 1;
@@ -85,7 +85,7 @@
             label7.AutoSize = true;
             label7.Font = new Font("DM Sans 14pt SemiBold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.White;
-            label7.Location = new Point(623, 29);
+            label7.Location = new Point(481, 40);
             label7.Name = "label7";
             label7.Size = new Size(150, 37);
             label7.TabIndex = 0;
@@ -193,6 +193,7 @@
             button_Add.TabIndex = 94;
             button_Add.Text = "Add";
             button_Add.UseVisualStyleBackColor = false;
+            button_Add.Click += button_Add_Click;
             // 
             // TextBox_StudentId
             // 
@@ -215,6 +216,7 @@
             button_Clear.TabIndex = 93;
             button_Clear.Text = "Clear";
             button_Clear.UseVisualStyleBackColor = false;
+            button_Clear.Click += button_Clear_Click;
             // 
             // label1
             // 
