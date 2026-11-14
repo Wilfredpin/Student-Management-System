@@ -140,6 +140,7 @@
             DataGridView_Student.ThemeStyle.HeaderStyle.Height = 24;
             DataGridView_Student.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             DataGridView_Student.ThemeStyle.RowsStyle.Height = 80;
+            DataGridView_Student.Click += DataGridView_Student_Click;
             // 
             // panel3
             // 
