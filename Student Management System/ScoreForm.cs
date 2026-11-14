@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace Student_Management_System
 {
-    public partial class PrintForm : Form
+    public partial class ScoreForm : Form
     {
-        public PrintForm()
+        public ScoreForm()
         {
             InitializeComponent();
         }

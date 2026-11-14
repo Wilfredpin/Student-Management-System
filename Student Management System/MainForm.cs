@@ -80,7 +80,7 @@ namespace Student_Management_System
 
         private void button_StudentPrint_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new Print());
+            OpenChildForm(new PrintStudent());
             //..
             //..Your code
             //..
@@ -114,6 +114,7 @@ namespace Student_Management_System
 
         private void Button_CoursePrint_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new PrintCourse());
             //..
             //..Your code
             //..

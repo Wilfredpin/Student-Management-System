@@ -11,11 +11,11 @@ using DGVPrinterHelper;
 
 namespace Student_Management_System
 {
-    public partial class Print : Form
+    public partial class PrintStudent : Form
     {
         StudentClass student = new StudentClass();
-        DGVPrinter printer = new DGVPrinter(); 
-        public Print()
+        DGVPrinter printer = new DGVPrinter();
+        public PrintStudent()
         {
             InitializeComponent();
         }
@@ -71,5 +71,6 @@ namespace Student_Management_System
             printer.printDocument.DefaultPageSettings.Landscape = true;
             printer.PrintDataGridView(DataGridView_Student);
         }
+
     }
 }

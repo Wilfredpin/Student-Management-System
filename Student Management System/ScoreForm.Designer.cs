@@ -1,6 +1,6 @@
 ﻿namespace Student_Management_System
 {
-    partial class PrintForm
+    partial class ScoreForm
     {
         /// <summary>
         /// Required designer variable.
@@ -30,15 +30,15 @@
         {
             SuspendLayout();
             // 
-            // PrintForm
+            // ScoreForm
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(934, 693);
             Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4, 4, 4, 4);
-            Name = "PrintForm";
-            Text = "PrintForm";
+            Name = "ScoreForm";
+            Text = "ScoreForm";
             ResumeLayout(false);
         }
 

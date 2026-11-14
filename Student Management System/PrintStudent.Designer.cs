@@ -1,6 +1,6 @@
 ﻿namespace Student_Management_System
 {
-    partial class Print
+    partial class PrintStudent
     {
         /// <summary>
         /// Required designer variable.
@@ -123,13 +123,13 @@
             // 
             // panel3
             // 
+            panel3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel3.Controls.Add(Button_Print);
             panel3.Controls.Add(radioButton_All);
             panel3.Controls.Add(radioButton_Female);
             panel3.Controls.Add(radioButton_Male);
             panel3.Controls.Add(label4);
             panel3.Controls.Add(panel2);
-            panel3.Dock = DockStyle.Bottom;
             panel3.Location = new Point(0, 585);
             panel3.Name = "panel3";
             panel3.Size = new Size(934, 108);
@@ -240,7 +240,7 @@
             button_search.UseVisualStyleBackColor = false;
             button_search.Click += button_search_Click;
             // 
-            // Print
+            // PrintStudent
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -253,7 +253,7 @@
             Controls.Add(DataGridView_Student);
             Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Margin = new Padding(4);
-            Name = "Print";
+            Name = "PrintStudent";
             Text = "Print";
             Load += Print_Load;
             panel1.ResumeLayout(false);
