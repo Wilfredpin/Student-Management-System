@@ -69,7 +69,7 @@ namespace Student_Management_System
                     cmd.Parameters.AddWithValue("@SID", TextBox_StudentId.Text);
                     cmd.Parameters.AddWithValue("@SC", TextBox_Score.Text);
                     cmd.Parameters.AddWithValue("@DESC", TextBox_Description.Text);
-                    cmd.Parameters.AddWithValue("@CoN", ComboBox_SelectCourse.SelectedItem.ToString());
+                    cmd.Parameters.AddWithValue("@CoN", ((DataRowView)ComboBox_SelectCourse.SelectedItem)["CourseName"].ToString());
 
 
                     cmd.ExecuteNonQuery();
