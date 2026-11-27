@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
             TextBox_Search = new TextBox();
             Button_Search = new Button();
             panel1 = new Panel();
@@ -39,16 +39,16 @@
             DataGridView_Course = new Guna.UI2.WinForms.Guna2DataGridView();
             panel3 = new Panel();
             Button_Clear = new Button();
-            TextBox_Id = new TextBox();
-            label3 = new Label();
             button_Delete = new Button();
-            TextBox_SubjectName = new TextBox();
-            label1 = new Label();
             button_Update = new Button();
-            label2 = new Label();
-            TextBox_Hour = new TextBox();
-            TextBox_Description = new TextBox();
-            label5 = new Label();
+            label4 = new Label();
+            ComboBox_SelectCourse = new ComboBox();
+            TextBox_StudentId = new TextBox();
+            label6 = new Label();
+            label8 = new Label();
+            TextBox_Score = new TextBox();
+            textBox1 = new TextBox();
+            label9 = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridView_Course).BeginInit();
             panel3.SuspendLayout();
@@ -111,28 +111,28 @@
             // 
             DataGridView_Course.AllowUserToAddRows = false;
             DataGridView_Course.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = Color.White;
-            DataGridView_Course.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle16.BackColor = Color.White;
+            DataGridView_Course.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle16;
             DataGridView_Course.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             DataGridView_Course.BackgroundColor = Color.Gainsboro;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
-            dataGridViewCellStyle2.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            DataGridView_Course.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle17.BackColor = Color.FromArgb(100, 88, 255);
+            dataGridViewCellStyle17.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle17.ForeColor = Color.White;
+            dataGridViewCellStyle17.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle17.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle17.WrapMode = DataGridViewTriState.True;
+            DataGridView_Course.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
             DataGridView_Course.ColumnHeadersHeight = 24;
             DataGridView_Course.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            DataGridView_Course.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle18.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle18.BackColor = Color.White;
+            dataGridViewCellStyle18.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle18.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle18.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            dataGridViewCellStyle18.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle18.WrapMode = DataGridViewTriState.False;
+            DataGridView_Course.DefaultCellStyle = dataGridViewCellStyle18;
             DataGridView_Course.GridColor = Color.FromArgb(231, 229, 255);
             DataGridView_Course.Location = new Point(20, 153);
             DataGridView_Course.Name = "DataGridView_Course";
@@ -150,17 +150,17 @@
             // 
             // panel3
             // 
+            panel3.Controls.Add(label4);
+            panel3.Controls.Add(ComboBox_SelectCourse);
+            panel3.Controls.Add(TextBox_StudentId);
+            panel3.Controls.Add(label6);
+            panel3.Controls.Add(label8);
+            panel3.Controls.Add(TextBox_Score);
+            panel3.Controls.Add(textBox1);
+            panel3.Controls.Add(label9);
             panel3.Controls.Add(Button_Clear);
-            panel3.Controls.Add(TextBox_Id);
-            panel3.Controls.Add(label3);
             panel3.Controls.Add(button_Delete);
-            panel3.Controls.Add(TextBox_SubjectName);
-            panel3.Controls.Add(label1);
             panel3.Controls.Add(button_Update);
-            panel3.Controls.Add(label2);
-            panel3.Controls.Add(TextBox_Hour);
-            panel3.Controls.Add(TextBox_Description);
-            panel3.Controls.Add(label5);
             panel3.Dock = DockStyle.Bottom;
             panel3.Location = new Point(0, 401);
             panel3.Name = "panel3";
@@ -181,26 +181,6 @@
             Button_Clear.Text = "Clear";
             Button_Clear.UseVisualStyleBackColor = false;
             // 
-            // TextBox_Id
-            // 
-            TextBox_Id.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            TextBox_Id.Location = new Point(335, 44);
-            TextBox_Id.Name = "TextBox_Id";
-            TextBox_Id.Size = new Size(198, 34);
-            TextBox_Id.TabIndex = 104;
-            // 
-            // label3
-            // 
-            label3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label3.AutoSize = true;
-            label3.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
-            label3.ForeColor = Color.FromArgb(0, 71, 160);
-            label3.Location = new Point(335, 15);
-            label3.Name = "label3";
-            label3.Size = new Size(119, 26);
-            label3.TabIndex = 103;
-            label3.Text = "Subject id :";
-            // 
             // button_Delete
             // 
             button_Delete.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
@@ -214,26 +194,6 @@
             button_Delete.TabIndex = 106;
             button_Delete.Text = "Delete";
             button_Delete.UseVisualStyleBackColor = false;
-            // 
-            // TextBox_SubjectName
-            // 
-            TextBox_SubjectName.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            TextBox_SubjectName.Location = new Point(20, 44);
-            TextBox_SubjectName.Name = "TextBox_SubjectName";
-            TextBox_SubjectName.Size = new Size(198, 34);
-            TextBox_SubjectName.TabIndex = 98;
-            // 
-            // label1
-            // 
-            label1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label1.AutoSize = true;
-            label1.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
-            label1.ForeColor = Color.FromArgb(0, 71, 160);
-            label1.Location = new Point(20, 15);
-            label1.Name = "label1";
-            label1.Size = new Size(157, 26);
-            label1.TabIndex = 97;
-            label1.Text = "Subject Name :";
             // 
             // button_Update
             // 
@@ -249,46 +209,88 @@
             button_Update.Text = "Update";
             button_Update.UseVisualStyleBackColor = false;
             // 
-            // label2
+            // label4
             // 
-            label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label2.AutoSize = true;
-            label2.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
-            label2.ForeColor = Color.FromArgb(0, 71, 160);
-            label2.Location = new Point(20, 91);
-            label2.Name = "label2";
-            label2.Size = new Size(73, 26);
-            label2.TabIndex = 99;
-            label2.Text = "Hour : ";
+            label4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label4.AutoSize = true;
+            label4.FlatStyle = FlatStyle.System;
+            label4.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
+            label4.ForeColor = Color.FromArgb(0, 71, 160);
+            label4.Location = new Point(8, 88);
+            label4.Name = "label4";
+            label4.Size = new Size(147, 26);
+            label4.TabIndex = 115;
+            label4.Text = "Select Course";
             // 
-            // TextBox_Hour
+            // ComboBox_SelectCourse
             // 
-            TextBox_Hour.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            TextBox_Hour.Location = new Point(20, 120);
-            TextBox_Hour.Name = "TextBox_Hour";
-            TextBox_Hour.Size = new Size(198, 34);
-            TextBox_Hour.TabIndex = 100;
+            ComboBox_SelectCourse.FormattingEnabled = true;
+            ComboBox_SelectCourse.Location = new Point(161, 85);
+            ComboBox_SelectCourse.Name = "ComboBox_SelectCourse";
+            ComboBox_SelectCourse.Size = new Size(304, 34);
+            ComboBox_SelectCourse.TabIndex = 114;
             // 
-            // TextBox_Description
+            // TextBox_StudentId
             // 
-            TextBox_Description.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            TextBox_Description.Location = new Point(20, 198);
-            TextBox_Description.Name = "TextBox_Description";
-            TextBox_Description.Size = new Size(353, 34);
-            TextBox_Description.TabIndex = 102;
+            TextBox_StudentId.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            TextBox_StudentId.Location = new Point(161, 26);
+            TextBox_StudentId.Name = "TextBox_StudentId";
+            TextBox_StudentId.Size = new Size(151, 34);
+            TextBox_StudentId.TabIndex = 109;
             // 
-            // label5
+            // label6
             // 
-            label5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label5.AutoSize = true;
-            label5.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
-            label5.ForeColor = Color.FromArgb(0, 71, 160);
-            label5.Location = new Point(20, 169);
-            label5.Name = "label5";
-            label5.Size = new Size(133, 26);
-            label5.TabIndex = 101;
-            label5.Text = "Description :";
-            label5.TextAlign = ContentAlignment.MiddleLeft;
+            label6.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label6.AutoSize = true;
+            label6.FlatStyle = FlatStyle.System;
+            label6.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
+            label6.ForeColor = Color.FromArgb(0, 71, 160);
+            label6.Location = new Point(33, 34);
+            label6.Name = "label6";
+            label6.Size = new Size(122, 26);
+            label6.TabIndex = 108;
+            label6.Text = "Student Id :";
+            // 
+            // label8
+            // 
+            label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label8.AutoSize = true;
+            label8.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
+            label8.ForeColor = Color.FromArgb(0, 71, 160);
+            label8.Location = new Point(72, 146);
+            label8.Name = "label8";
+            label8.Size = new Size(83, 26);
+            label8.TabIndex = 110;
+            label8.Text = "Score : ";
+            // 
+            // TextBox_Score
+            // 
+            TextBox_Score.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            TextBox_Score.Location = new Point(161, 138);
+            TextBox_Score.Name = "TextBox_Score";
+            TextBox_Score.Size = new Size(198, 34);
+            TextBox_Score.TabIndex = 111;
+            // 
+            // textBox1
+            // 
+            textBox1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            textBox1.Location = new Point(161, 187);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(304, 34);
+            textBox1.TabIndex = 113;
+            // 
+            // label9
+            // 
+            label9.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label9.AutoSize = true;
+            label9.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold);
+            label9.ForeColor = Color.FromArgb(0, 71, 160);
+            label9.Location = new Point(22, 195);
+            label9.Name = "label9";
+            label9.Size = new Size(133, 26);
+            label9.TabIndex = 112;
+            label9.Text = "Description :";
+            label9.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // ManageScore
             // 
@@ -323,16 +325,16 @@
         private Panel panel2;
         private Guna.UI2.WinForms.Guna2DataGridView DataGridView_Course;
         private Panel panel3;
-        private TextBox TextBox_Id;
-        private Label label3;
-        private TextBox TextBox_SubjectName;
-        private Label label1;
-        private Label label2;
-        private TextBox TextBox_Hour;
-        private TextBox TextBox_Description;
-        private Label label5;
         private Button Button_Clear;
         private Button button_Delete;
         private Button button_Update;
+        private Label label4;
+        private ComboBox ComboBox_SelectCourse;
+        private TextBox TextBox_StudentId;
+        private Label label6;
+        private Label label8;
+        private TextBox TextBox_Score;
+        private TextBox textBox1;
+        private Label label9;
     }
 }

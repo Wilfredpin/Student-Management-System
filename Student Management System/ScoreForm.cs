@@ -23,7 +23,7 @@ namespace Student_Management_System
         //create a function to show data on datagridview score
         private void ShowScore()
         {
-            DataGridView_Student.DataSource = score.GetList(new SqlCommand("SELECT * FROM ScoreTbl"));
+            DataGridView_Student.DataSource = score.GetList(new SqlCommand("SELECT ScoreTbl.StudentId, StudentTbl.StudentFirstName, StudentTbl.StudentLastName, ScoreTbl.CourseName, ScoreTbl.Score, ScoreTbl.Description FROM StudentTbl INNER JOIN scoreTbl ON ScoreTbl.StudentId=StudentTbl.Id"));
         }
 
         SqlConnection Con = new SqlConnection("Data Source=.\\THELASTSQL;Initial Catalog=Student_Records;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
