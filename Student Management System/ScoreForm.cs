@@ -23,7 +23,7 @@ namespace Student_Management_System
         //create a function to show data on datagridview score
         private void ShowScore()
         {
-            DataGridView_Score.DataSource = score.GetList(new SqlCommand("SELECT * FROM ScoreTbl"));
+            DataGridView_Student.DataSource = score.GetList(new SqlCommand("SELECT * FROM ScoreTbl"));
         }
 
         SqlConnection Con = new SqlConnection("Data Source=.\\THELASTSQL;Initial Catalog=Student_Records;Integrated Security=True;Encrypt=True;Trust Server Certificate=True");
@@ -35,7 +35,7 @@ namespace Student_Management_System
             ComboBox_SelectCourse.DataSource = course.GetCourse(new SqlCommand("SELECT * FROM CourseTbl"));
             ComboBox_SelectCourse.DisplayMember = "CourseName";
             ComboBox_SelectCourse.ValueMember = "";
-            ShowScore();
+            
 
             // To Display the student list on Datagridview
             DataGridView_Student.DataSource = student.GetList(new SqlCommand("SELECT Id, StudentFirstName, StudentLastName FROM StudentTbl"));
@@ -123,6 +123,16 @@ namespace Student_Management_System
         private void DataGridView_Student_Click(object sender, EventArgs e)
         {
             TextBox_StudentId.Text = DataGridView_Student.CurrentRow.Cells[0].Value.ToString();
+        }
+
+        private void button_sStudent_Click(object sender, EventArgs e)
+        {
+            DataGridView_Student.DataSource = student.GetList(new SqlCommand("SELECT Id, StudentFirstName, StudentLastName FROM StudentTbl"));
+        }
+
+        private void button_sScore_Click(object sender, EventArgs e)
+        {
+            ShowScore();
         }
     }
 }

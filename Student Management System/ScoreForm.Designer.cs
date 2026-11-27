@@ -31,12 +31,9 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             panel1 = new Panel();
-            label4 = new Label();
-            label7 = new Label();
+            button_sScore = new Button();
+            button_sStudent = new Button();
             panel2 = new Panel();
             panel3 = new Panel();
             label3 = new Label();
@@ -49,47 +46,49 @@
             TextBox_Score = new TextBox();
             TextBox_Description = new TextBox();
             label5 = new Label();
-            panel4 = new Panel();
             DataGridView_Student = new Guna.UI2.WinForms.Guna2DataGridView();
-            DataGridView_Score = new Guna.UI2.WinForms.Guna2DataGridView();
             panel1.SuspendLayout();
             panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridView_Student).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)DataGridView_Score).BeginInit();
             SuspendLayout();
             // 
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(0, 71, 160);
-            panel1.Controls.Add(label4);
-            panel1.Controls.Add(label7);
+            panel1.Controls.Add(button_sScore);
+            panel1.Controls.Add(button_sStudent);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(934, 97);
             panel1.TabIndex = 25;
             // 
-            // label4
+            // button_sScore
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("DM Sans 14pt SemiBold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.ForeColor = Color.White;
-            label4.Location = new Point(12, 40);
-            label4.Name = "label4";
-            label4.Size = new Size(182, 37);
-            label4.TabIndex = 1;
-            label4.Text = "Student List";
+            button_sScore.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button_sScore.BackColor = Color.White;
+            button_sScore.FlatStyle = FlatStyle.Flat;
+            button_sScore.ForeColor = Color.FromArgb(0, 71, 160);
+            button_sScore.Location = new Point(746, 38);
+            button_sScore.Name = "button_sScore";
+            button_sScore.Size = new Size(167, 40);
+            button_sScore.TabIndex = 1;
+            button_sScore.Text = "Show Score";
+            button_sScore.UseVisualStyleBackColor = false;
+            button_sScore.Click += button_sScore_Click;
             // 
-            // label7
+            // button_sStudent
             // 
-            label7.AutoSize = true;
-            label7.Font = new Font("DM Sans 14pt SemiBold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.ForeColor = Color.White;
-            label7.Location = new Point(481, 40);
-            label7.Name = "label7";
-            label7.Size = new Size(150, 37);
-            label7.TabIndex = 0;
-            label7.Text = "Score List";
+            button_sStudent.BackColor = Color.White;
+            button_sStudent.FlatStyle = FlatStyle.Flat;
+            button_sStudent.ForeColor = Color.FromArgb(0, 71, 160);
+            button_sStudent.Location = new Point(12, 38);
+            button_sStudent.Name = "button_sStudent";
+            button_sStudent.Size = new Size(167, 40);
+            button_sStudent.TabIndex = 0;
+            button_sStudent.Text = "Show Student";
+            button_sStudent.UseVisualStyleBackColor = false;
+            button_sStudent.Click += button_sStudent_Click;
             // 
             // panel2
             // 
@@ -231,20 +230,11 @@
             label5.Text = "Description :";
             label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // panel4
-            // 
-            panel4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
-            panel4.BackColor = Color.FromArgb(0, 71, 160);
-            panel4.Location = new Point(465, 95);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(10, 292);
-            panel4.TabIndex = 97;
-            // 
             // DataGridView_Student
             // 
             dataGridViewCellStyle1.BackColor = Color.White;
             DataGridView_Student.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            DataGridView_Student.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
+            DataGridView_Student.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             DataGridView_Student.BackgroundColor = Color.Gainsboro;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
@@ -269,7 +259,7 @@
             DataGridView_Student.Name = "DataGridView_Student";
             DataGridView_Student.RowHeadersVisible = false;
             DataGridView_Student.RowHeadersWidth = 51;
-            DataGridView_Student.Size = new Size(447, 278);
+            DataGridView_Student.Size = new Size(910, 278);
             DataGridView_Student.TabIndex = 98;
             DataGridView_Student.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
             DataGridView_Student.ThemeStyle.BackColor = Color.Gainsboro;
@@ -279,52 +269,12 @@
             DataGridView_Student.ThemeStyle.RowsStyle.Height = 29;
             DataGridView_Student.Click += DataGridView_Student_Click;
             // 
-            // DataGridView_Score
-            // 
-            dataGridViewCellStyle4.BackColor = Color.White;
-            DataGridView_Score.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
-            DataGridView_Score.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
-            DataGridView_Score.BackgroundColor = Color.Gainsboro;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(100, 88, 255);
-            dataGridViewCellStyle5.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            DataGridView_Score.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
-            DataGridView_Score.ColumnHeadersHeight = 4;
-            DataGridView_Score.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            DataGridView_Score.DefaultCellStyle = dataGridViewCellStyle6;
-            DataGridView_Score.GridColor = Color.FromArgb(231, 229, 255);
-            DataGridView_Score.Location = new Point(481, 103);
-            DataGridView_Score.Name = "DataGridView_Score";
-            DataGridView_Score.RowHeadersVisible = false;
-            DataGridView_Score.RowHeadersWidth = 51;
-            DataGridView_Score.Size = new Size(447, 278);
-            DataGridView_Score.TabIndex = 99;
-            DataGridView_Score.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            DataGridView_Score.ThemeStyle.BackColor = Color.Gainsboro;
-            DataGridView_Score.ThemeStyle.HeaderStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            DataGridView_Score.ThemeStyle.HeaderStyle.Height = 4;
-            DataGridView_Score.ThemeStyle.RowsStyle.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            DataGridView_Score.ThemeStyle.RowsStyle.Height = 29;
-            // 
             // ScoreForm
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(934, 693);
-            Controls.Add(DataGridView_Score);
             Controls.Add(DataGridView_Student);
-            Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel1);
             Controls.Add(panel2);
@@ -334,18 +284,15 @@
             Text = "ScoreForm";
             Load += ScoreForm_Load;
             panel1.ResumeLayout(false);
-            panel1.PerformLayout();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridView_Student).EndInit();
-            ((System.ComponentModel.ISupportInitialize)DataGridView_Score).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private Panel panel1;
-        private Label label7;
         private Panel panel2;
         private Panel panel3;
         private Button button_Add;
@@ -358,9 +305,8 @@
         private Label label5;
         private ComboBox ComboBox_SelectCourse;
         private Label label3;
-        private Label label4;
-        private Panel panel4;
         private Guna.UI2.WinForms.Guna2DataGridView DataGridView_Student;
-        private Guna.UI2.WinForms.Guna2DataGridView DataGridView_Score;
+        private Button button_sScore;
+        private Button button_sStudent;
     }
 }
