@@ -25,5 +25,19 @@ namespace Student_Management_System
             return dt;
 
         }
+
+        // create a method to check already course score 
+        public bool CheckScore(int StdId, string cName)
+        {
+            DataTable dt = GetList(new SqlCommand("SELECT * FROM ScoreTbl WHERE StudentId = "+ StdId +" AND CourseName = '" +cName + "'"));
+            if (dt.Rows.Count > 0)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
 }
