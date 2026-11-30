@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             TextBox_Search = new TextBox();
             Button_Search = new Button();
             panel1 = new Panel();
@@ -38,17 +38,17 @@
             panel2 = new Panel();
             DataGridView_Course = new Guna.UI2.WinForms.Guna2DataGridView();
             panel3 = new Panel();
-            Button_Clear = new Button();
-            button_Delete = new Button();
-            button_Update = new Button();
             label4 = new Label();
             ComboBox_SelectCourse = new ComboBox();
             TextBox_StudentId = new TextBox();
             label6 = new Label();
             label8 = new Label();
             TextBox_Score = new TextBox();
-            textBox1 = new TextBox();
+            TextBox_Description = new TextBox();
             label9 = new Label();
+            Button_Clear = new Button();
+            button_Delete = new Button();
+            button_Update = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridView_Course).BeginInit();
             panel3.SuspendLayout();
@@ -96,7 +96,6 @@
             label7.Size = new Size(207, 37);
             label7.TabIndex = 0;
             label7.Text = "Manage Score";
-            label7.Click += label7_Click;
             // 
             // panel2
             // 
@@ -111,28 +110,28 @@
             // 
             DataGridView_Course.AllowUserToAddRows = false;
             DataGridView_Course.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle16.BackColor = Color.White;
-            DataGridView_Course.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            DataGridView_Course.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             DataGridView_Course.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             DataGridView_Course.BackgroundColor = Color.Gainsboro;
-            dataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = Color.FromArgb(100, 88, 255);
-            dataGridViewCellStyle17.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle17.ForeColor = Color.White;
-            dataGridViewCellStyle17.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle17.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle17.WrapMode = DataGridViewTriState.True;
-            DataGridView_Course.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.FromArgb(100, 88, 255);
+            dataGridViewCellStyle5.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle5.ForeColor = Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            DataGridView_Course.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             DataGridView_Course.ColumnHeadersHeight = 24;
             DataGridView_Course.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dataGridViewCellStyle18.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle18.BackColor = Color.White;
-            dataGridViewCellStyle18.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle18.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle18.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dataGridViewCellStyle18.SelectionForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle18.WrapMode = DataGridViewTriState.False;
-            DataGridView_Course.DefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("DM Sans 14pt", 11.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle6.ForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(231, 229, 255);
+            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            DataGridView_Course.DefaultCellStyle = dataGridViewCellStyle6;
             DataGridView_Course.GridColor = Color.FromArgb(231, 229, 255);
             DataGridView_Course.Location = new Point(20, 153);
             DataGridView_Course.Name = "DataGridView_Course";
@@ -156,7 +155,7 @@
             panel3.Controls.Add(label6);
             panel3.Controls.Add(label8);
             panel3.Controls.Add(TextBox_Score);
-            panel3.Controls.Add(textBox1);
+            panel3.Controls.Add(TextBox_Description);
             panel3.Controls.Add(label9);
             panel3.Controls.Add(Button_Clear);
             panel3.Controls.Add(button_Delete);
@@ -166,48 +165,6 @@
             panel3.Name = "panel3";
             panel3.Size = new Size(934, 292);
             panel3.TabIndex = 68;
-            // 
-            // Button_Clear
-            // 
-            Button_Clear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            Button_Clear.BackColor = Color.FromArgb(0, 71, 160);
-            Button_Clear.FlatStyle = FlatStyle.Flat;
-            Button_Clear.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Button_Clear.ForeColor = Color.White;
-            Button_Clear.Location = new Point(484, 237);
-            Button_Clear.Name = "Button_Clear";
-            Button_Clear.Size = new Size(143, 44);
-            Button_Clear.TabIndex = 107;
-            Button_Clear.Text = "Clear";
-            Button_Clear.UseVisualStyleBackColor = false;
-            // 
-            // button_Delete
-            // 
-            button_Delete.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button_Delete.BackColor = Color.Red;
-            button_Delete.FlatStyle = FlatStyle.Flat;
-            button_Delete.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button_Delete.ForeColor = Color.White;
-            button_Delete.Location = new Point(780, 236);
-            button_Delete.Name = "button_Delete";
-            button_Delete.Size = new Size(143, 44);
-            button_Delete.TabIndex = 106;
-            button_Delete.Text = "Delete";
-            button_Delete.UseVisualStyleBackColor = false;
-            // 
-            // button_Update
-            // 
-            button_Update.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button_Update.BackColor = Color.OliveDrab;
-            button_Update.FlatStyle = FlatStyle.Flat;
-            button_Update.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button_Update.ForeColor = Color.White;
-            button_Update.Location = new Point(633, 236);
-            button_Update.Name = "button_Update";
-            button_Update.Size = new Size(143, 44);
-            button_Update.TabIndex = 105;
-            button_Update.Text = "Update";
-            button_Update.UseVisualStyleBackColor = false;
             // 
             // label4
             // 
@@ -271,13 +228,13 @@
             TextBox_Score.Size = new Size(198, 34);
             TextBox_Score.TabIndex = 111;
             // 
-            // textBox1
+            // TextBox_Description
             // 
-            textBox1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            textBox1.Location = new Point(161, 187);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(304, 34);
-            textBox1.TabIndex = 113;
+            TextBox_Description.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            TextBox_Description.Location = new Point(161, 187);
+            TextBox_Description.Name = "TextBox_Description";
+            TextBox_Description.Size = new Size(304, 34);
+            TextBox_Description.TabIndex = 113;
             // 
             // label9
             // 
@@ -291,6 +248,49 @@
             label9.TabIndex = 112;
             label9.Text = "Description :";
             label9.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // Button_Clear
+            // 
+            Button_Clear.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            Button_Clear.BackColor = Color.FromArgb(0, 71, 160);
+            Button_Clear.FlatStyle = FlatStyle.Flat;
+            Button_Clear.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Button_Clear.ForeColor = Color.White;
+            Button_Clear.Location = new Point(484, 237);
+            Button_Clear.Name = "Button_Clear";
+            Button_Clear.Size = new Size(143, 44);
+            Button_Clear.TabIndex = 107;
+            Button_Clear.Text = "Clear";
+            Button_Clear.UseVisualStyleBackColor = false;
+            // 
+            // button_Delete
+            // 
+            button_Delete.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            button_Delete.BackColor = Color.Red;
+            button_Delete.FlatStyle = FlatStyle.Flat;
+            button_Delete.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_Delete.ForeColor = Color.White;
+            button_Delete.Location = new Point(780, 236);
+            button_Delete.Name = "button_Delete";
+            button_Delete.Size = new Size(143, 44);
+            button_Delete.TabIndex = 106;
+            button_Delete.Text = "Delete";
+            button_Delete.UseVisualStyleBackColor = false;
+            // 
+            // button_Update
+            // 
+            button_Update.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            button_Update.BackColor = Color.OliveDrab;
+            button_Update.FlatStyle = FlatStyle.Flat;
+            button_Update.Font = new Font("DM Sans 14pt SemiBold", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button_Update.ForeColor = Color.White;
+            button_Update.Location = new Point(633, 236);
+            button_Update.Name = "button_Update";
+            button_Update.Size = new Size(143, 44);
+            button_Update.TabIndex = 105;
+            button_Update.Text = "Update";
+            button_Update.UseVisualStyleBackColor = false;
+            button_Update.Click += button_Update_Click;
             // 
             // ManageScore
             // 
@@ -307,6 +307,7 @@
             Margin = new Padding(4);
             Name = "ManageScore";
             Text = "ManageScore";
+            Load += ManageScore_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)DataGridView_Course).EndInit();
@@ -334,7 +335,7 @@
         private Label label6;
         private Label label8;
         private TextBox TextBox_Score;
-        private TextBox textBox1;
+        private TextBox TextBox_Description;
         private Label label9;
     }
 }

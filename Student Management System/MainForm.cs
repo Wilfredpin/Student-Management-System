@@ -137,6 +137,7 @@ namespace Student_Management_System
 
         private void button_ManageScore_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new ManageScore());
             //..
             //..Your code
             //..

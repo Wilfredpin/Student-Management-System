@@ -41,11 +41,6 @@ namespace Student_Management_System
             DataGridView_Student.DataSource = student.GetList(new SqlCommand("SELECT Id, StudentFirstName, StudentLastName FROM StudentTbl"));
         }
 
-        private void ShowTable()
-        {
-
-        }
-
         private void Clear()
         {
             TextBox_StudentId.Text = "";
@@ -97,8 +92,6 @@ namespace Student_Management_System
                 MessageBox.Show("Score Added!!!");
 
                 Con.Close();
-
-                ShowTable();
                 Clear();
             }
             catch (Exception ex)
