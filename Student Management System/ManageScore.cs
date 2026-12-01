@@ -49,49 +49,80 @@ namespace Student_Management_System
 
         private void button_Update_Click(object sender, EventArgs e)
         {
+            // STEP 1: Validate input fields
+
             if (TextBox_StudentId.Text == "" ||
                 TextBox_Score.Text == "" ||
                 TextBox_Description.Text == "" ||
                 ComboBox_SelectCourse.SelectedIndex == -1)
             {
-                MessageBox.Show("Score Not edit, Missing Information");
+                MessageBox.Show("Score Not Edited, Missing Information");
                 return;
             }
 
+            // STEP 2: Get values from the form
             int StdId = Convert.ToInt32(TextBox_StudentId.Text);
 
             string cName = ((DataRowView)ComboBox_SelectCourse.SelectedItem)["CourseName"].ToString();
 
-            try
+            int newScore = Convert.ToInt32(TextBox_Score.Text);
+
+            string desc = TextBox_Description.Text;
+
+            // STEP 3: Call UpdateScore method
+            bool updated = score.UpdateScore(StdId, cName, newScore, desc);
+
+            // STEP 4: Display result
+            if (updated)
             {
-                Con.Open();
-
-                SqlCommand cmd = new SqlCommand(
-                    "INSERT INTO ScoreTbl(StudentId, CourseName, Score, Description) VALUES(@SID, @CoN, @SC, @DESC)", Con);
-
-                cmd.Parameters.AddWithValue("@SID", TextBox_StudentId.Text);
-                cmd.Parameters.AddWithValue("@SC", Convert.ToInt32(TextBox_Score.Text));
-                cmd.Parameters.AddWithValue("@DESC", TextBox_Description.Text);
-                cmd.Parameters.AddWithValue("@CoN",
-                   ((DataRowView)ComboBox_SelectCourse.SelectedItem)["CourseName"].ToString());
-
-                cmd.ExecuteNonQuery();
-
                 MessageBox.Show("Score Edit Completed!!!");
-
-                Con.Close();
                 Clear();
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show("Score Update Failed or No Matching Record Found");
             }
-            finally
+        }
+
+        private void button_Delete_Click(object sender, EventArgs e)
+        {
+            int id = Convert.ToInt32(TextBox_StudentId.Text);
+            if (TextBox_StudentId.Text == "" || ComboBox_SelectCourse.SelectedIndex == -1)
             {
-                if (Con.State == System.Data.ConnectionState.Open)
+                MessageBox.Show("Missing Information");
+            }
+            else
+            {
+                string cName = ((DataRowView)ComboBox_SelectCourse.SelectedItem)["CourseName"].ToString();
+                if (score.DeleteScore(id, cName))
                 {
-                    Con.Close();
+                    MessageBox.Show("Score Deleted Successfully");
+                    ShowScore();
+                    Clear();
                 }
+                else
+                {
+                    MessageBox.Show("Score Deletion Failed or No Matching Record Found");
+                }
+            }
+        }
+
+        private void Button_Clear_Click(object sender, EventArgs e)
+        {
+            Clear();
+        }
+
+        private void DataGridView_Course_Click(object sender, EventArgs e)
+        {
+            if (DataGridView_Course.CurrentRow != null)
+            {
+                TextBox_StudentId.Text = DataGridView_Course.CurrentRow.Cells[0].Value.ToString();
+
+                ComboBox_SelectCourse.Text = DataGridView_Course.CurrentRow.Cells[3].Value.ToString();
+
+                TextBox_Score.Text = DataGridView_Course.CurrentRow.Cells[4].Value.ToString();
+
+                TextBox_Description.Text = DataGridView_Course.CurrentRow.Cells[5].Value.ToString();
             }
         }
     }
