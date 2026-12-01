@@ -75,6 +75,7 @@
             Button_Search.TabIndex = 67;
             Button_Search.Text = "Search";
             Button_Search.UseVisualStyleBackColor = false;
+            Button_Search.Click += Button_Search_Click;
             // 
             // panel1
             // 

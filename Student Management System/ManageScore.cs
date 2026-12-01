@@ -125,5 +125,10 @@ namespace Student_Management_System
                 TextBox_Description.Text = DataGridView_Course.CurrentRow.Cells[5].Value.ToString();
             }
         }
+
+        private void Button_Search_Click(object sender, EventArgs e)
+        {
+            DataGridView_Course.DataSource = score.GetList(new SqlCommand("SELECT ScoreTbl.StudentId, StudentTbl.StudentFirstName, StudentTbl.StudentLastName, ScoreTbl.CourseName, ScoreTbl.Score, ScoreTbl.Description FROM StudentTbl INNER JOIN scoreTbl ON ScoreTbl.StudentId=StudentTbl.Id WHERE CONCAT(StudentTbl.StudentFirstName, StudentTbl.StudentLastName, ScoreTbl.CourseName) LIKE '%" + TextBox_Search.Text + "%'"));
+        }
     }
 }
