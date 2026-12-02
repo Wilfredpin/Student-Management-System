@@ -35,7 +35,6 @@ namespace Student_Management_System
         public void ShowScore()
         {
             DataGridView_Course.DataSource = score.GetList(new SqlCommand("SELECT ScoreTbl.StudentId, StudentTbl.StudentFirstName, StudentTbl.StudentLastName, ScoreTbl.CourseName, ScoreTbl.Score, ScoreTbl.Description FROM StudentTbl INNER JOIN scoreTbl ON ScoreTbl.StudentId=StudentTbl.Id"));
-
         }
 
         private void Clear()

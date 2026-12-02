@@ -146,6 +146,7 @@ namespace Student_Management_System
 
         private void button_ScorePrint_Click(object sender, EventArgs e)
         {
+            OpenChildForm(new PrintScoreForm());
             //..
             //..Your code
             //..
