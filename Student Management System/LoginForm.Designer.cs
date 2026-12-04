@@ -44,6 +44,8 @@
             label4 = new Label();
             Login_Button = new Button();
             label5 = new Label();
+            label6 = new Label();
+            Sign_Up_Link = new Label();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -60,6 +62,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(952, 72);
             panel1.TabIndex = 0;
+            panel1.Paint += panel1_Paint;
             // 
             // Close_Application
             // 
@@ -107,11 +110,11 @@
             label2.AutoSize = true;
             label2.Font = new Font("DM Sans 14pt", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(0, 71, 160);
-            label2.Location = new Point(401, 250);
+            label2.Location = new Point(413, 250);
             label2.Name = "label2";
-            label2.Size = new Size(206, 30);
+            label2.Size = new Size(195, 30);
             label2.TabIndex = 2;
-            label2.Text = "Please Login First";
+            label2.Text = "Login to Wdemy";
             // 
             // TextBox_UserName
             // 
@@ -130,7 +133,7 @@
             TextBox_UserName.PlaceholderText = "";
             TextBox_UserName.SelectedText = "";
             TextBox_UserName.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            TextBox_UserName.Size = new Size(349, 21);
+            TextBox_UserName.Size = new Size(349, 30);
             TextBox_UserName.TabIndex = 3;
             // 
             // TextBox_Password
@@ -144,14 +147,15 @@
             TextBox_Password.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
             TextBox_Password.Font = new Font("Segoe UI", 9F);
             TextBox_Password.HoverState.BorderColor = Color.FromArgb(94, 148, 255);
-            TextBox_Password.Location = new Point(329, 401);
+            TextBox_Password.Location = new Point(329, 404);
             TextBox_Password.Margin = new Padding(3, 4, 3, 4);
             TextBox_Password.Name = "TextBox_Password";
             TextBox_Password.PlaceholderText = "";
             TextBox_Password.SelectedText = "";
             TextBox_Password.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            TextBox_Password.Size = new Size(349, 21);
+            TextBox_Password.Size = new Size(349, 30);
             TextBox_Password.TabIndex = 4;
+            TextBox_Password.UseSystemPasswordChar = true;
             // 
             // label3
             // 
@@ -169,7 +173,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("DM Sans 14pt SemiBold", 10.1999989F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.FromArgb(0, 71, 160);
-            label4.Location = new Point(329, 375);
+            label4.Location = new Point(329, 378);
             label4.Name = "label4";
             label4.Size = new Size(98, 22);
             label4.TabIndex = 6;
@@ -178,9 +182,10 @@
             // Login_Button
             // 
             Login_Button.BackColor = Color.FromArgb(0, 71, 160);
+            Login_Button.Cursor = Cursors.Hand;
             Login_Button.Font = new Font("DM Sans 14pt SemiBold", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Login_Button.ForeColor = Color.White;
-            Login_Button.Location = new Point(329, 443);
+            Login_Button.Location = new Point(329, 458);
             Login_Button.Name = "Login_Button";
             Login_Button.Size = new Size(349, 41);
             Login_Button.TabIndex = 7;
@@ -199,12 +204,37 @@
             label5.TabIndex = 8;
             label5.Text = "@Copy Right";
             // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("DM Sans 14pt", 8.999999F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label6.Location = new Point(378, 509);
+            label6.Name = "label6";
+            label6.Size = new Size(174, 20);
+            label6.TabIndex = 9;
+            label6.Text = "Don't have an account?";
+            // 
+            // Sign_Up_Link
+            // 
+            Sign_Up_Link.AutoSize = true;
+            Sign_Up_Link.Cursor = Cursors.Hand;
+            Sign_Up_Link.Font = new Font("DM Sans 14pt", 8.999999F, FontStyle.Underline, GraphicsUnit.Point, 0);
+            Sign_Up_Link.ForeColor = Color.FromArgb(0, 71, 160);
+            Sign_Up_Link.Location = new Point(558, 509);
+            Sign_Up_Link.Name = "Sign_Up_Link";
+            Sign_Up_Link.Size = new Size(62, 20);
+            Sign_Up_Link.TabIndex = 10;
+            Sign_Up_Link.Text = "Sign Up";
+            Sign_Up_Link.Click += Sign_Up_Link_Click;
+            // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(12F, 26F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             ClientSize = new Size(952, 740);
+            Controls.Add(Sign_Up_Link);
+            Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(Login_Button);
             Controls.Add(label4);
@@ -218,6 +248,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Margin = new Padding(4);
             Name = "LoginForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "LoginForm";
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -241,5 +272,7 @@
         private Button Login_Button;
         private Label label5;
         private Label Close_Application;
+        private Label label6;
+        private Label Sign_Up_Link;
     }
 }
