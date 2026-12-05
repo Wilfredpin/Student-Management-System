@@ -51,5 +51,42 @@ namespace Student_Management_System
                 }
             }
         }
+
+
+        // Method to login a registered user
+        public bool LoginUser(string username, string password)
+        {
+            try
+            {
+                Con.Open();
+
+                SqlCommand cmd = new SqlCommand(
+                    "SELECT [Password] FROM UserTbl WHERE UserName = @UN", Con);
+
+                cmd.Parameters.Add("@UN", SqlDbType.VarChar).Value = username;
+
+                object result = cmd.ExecuteScalar();
+
+                // Check if username exists
+                if (result == null)
+                {
+                    return false;
+                }
+
+                // Retrieve the stored hashed password
+                string storedHash = result.ToString();
+
+                // Compare normal password with stored hash
+                return BCrypt.Net.BCrypt.Verify(password, storedHash);
+            }
+            finally
+            {
+                if (Con.State == System.Data.ConnectionState.Open)
+                {
+                    Con.Close();
+                }
+            }
+        }
+
     }
 }

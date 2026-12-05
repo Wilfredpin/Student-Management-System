@@ -19,28 +19,41 @@ namespace Student_Management_System
 
         private void Login_Button_Click(object sender, EventArgs e)
         {
-            if (TextBox_UserName.Text == "" || TextBox_Password.Text == "")
             {
-                MessageBox.Show("Need Login Details", "Wrong Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            else
-            {
-
-
-                string Uname = TextBox_UserName.Text;
-                string Password = TextBox_Password.Text;
-                DataTable table = (student.GetList(new SqlCommand("SELECT * FROM UserTbl WHERE Username = '" + Uname + "' AND Password = '" + Password + "'")));
-                if (table.Rows.Count > 0)
+                if (TextBox_UserName.Text == "" || TextBox_Password.Text == "")
                 {
-                    MainForm main = new MainForm();
-                    this.Hide();
-                    main.Show();
-                }
-                else
-                {
-                    MessageBox.Show("Your username and password are not exists", "Wrong Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Please enter your username and password");
+                    return;
                 }
 
+                try
+                {
+                    UserClass user = new UserClass();
+
+                    bool loggedIn = user.LoginUser(
+                        TextBox_UserName.Text.Trim(),
+                        TextBox_Password.Text
+                    );
+
+                    if (loggedIn)
+                    {
+                        MessageBox.Show("Login Successful!");
+
+                        // Open your Dashboard
+                        MainForm dashboard = new MainForm();
+                        dashboard.Show();
+
+                        this.Hide();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Invalid Username or Password");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
         }
 
